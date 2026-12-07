@@ -2,6 +2,7 @@
 # `S`emi `A`utomated `M`odel selection and `P`erformance prediction for `L`eaky `E`xperimental `C`hemical `R`eaction `N`etworks
 ## _A Python workflow for model selection, model validation, and performance prediction of leaky biochemical circuits._
 
+
 <p align="center">
   <img src="GraphicalAbstract.png" alt="SAMPLE-CRN graphical abstract" width="800">
 </p>
@@ -10,7 +11,7 @@ Code 1 fits experimental time courses using candidate SBML models and selects
 a model. Code 2 uses the selected model and fitted parameters to calculate a
 user-selected performance metric.
 
-=======
+
 ## Start the workflow
 
 From the project folder, run:
