@@ -1,6 +1,6 @@
 {
-  "selected_model_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPL--Sbml-based-Automated-Model-selection-and-Performance-prediction-under-Leak\\results\\selected_model.json",
-  "model_interfaces_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPL--Sbml-based-Automated-Model-selection-and-Performance-prediction-under-Leak\\configs\\model_interfaces.json",
+  "selected_model_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\selected_model.json",
+  "model_interfaces_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\configs\\model_interfaces.json",
   "observable_id": "ROL",
   "analysis_control": {
     "type": "species_initial_concentration",
@@ -10,7 +10,7 @@
   "fixed_parameters": {},
   "metric": {
     "name": "amplification",
-    "definition_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPL--Sbml-based-Automated-Model-selection-and-Performance-prediction-under-Leak\\metrics\\amplification.py",
+    "definition_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\metrics\\amplification.py",
     "settings": {
       "rate_floor": 1e-08,
       "input_values": {
@@ -50,8 +50,8 @@
     0.03,
     0.1
   ],
-  "figures_dir": "C:\\Users\\namhn\\GitHub Projects\\SAMPL--Sbml-based-Automated-Model-selection-and-Performance-prediction-under-Leak\\figures",
-  "results_dir": "C:\\Users\\namhn\\GitHub Projects\\SAMPL--Sbml-based-Automated-Model-selection-and-Performance-prediction-under-Leak\\results",
+  "figures_dir": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\figures",
+  "results_dir": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results",
   "output_prefix": "",
-  "generated_models_dir": "C:\\Users\\namhn\\GitHub Projects\\SAMPL--Sbml-based-Automated-Model-selection-and-Performance-prediction-under-Leak\\generated_models"
+  "generated_models_dir": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\generated_models"
 }

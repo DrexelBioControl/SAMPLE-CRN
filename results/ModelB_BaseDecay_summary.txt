@@ -3,7 +3,7 @@ RUN SUMMARY
 
 Run name       : Figure2D_compare_all_SBML_models
 Model          : ModelB_BaseDecay
-SBML file      : C:\Users\namhn\GitHub Projects\SAMPL--Sbml-based-Automated-Model-selection-and-Performance-prediction-under-Leak\models\ModelB_BaseDecay.xml
+SBML file      : C:\Users\namhn\GitHub Projects\SAMPLE-CRN\models\ModelB_BaseDecay.xml
 Mode           : fit
 Fit conditions : ['Condition1', 'Condition2', 'Condition3', 'Condition4', 'Condition5', 'Condition6']
 Held-out conditions: []

@@ -1,6 +1,6 @@
 {
   "model_name": "ModelC_ActivegateFuel",
-  "model_interfaces_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPL--Sbml-based-Automated-Model-selection-and-Performance-prediction-under-Leak\\configs\\model_interfaces.json",
+  "model_interfaces_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\configs\\model_interfaces.json",
   "resolved_interface": {
     "input_control": {
       "type": "species_initial_concentration",
