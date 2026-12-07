@@ -10,7 +10,7 @@ Code 1 fits experimental time courses using candidate SBML models and selects
 a model. Code 2 uses the selected model and fitted parameters to calculate a
 user-selected performance metric.
 
-
+=======
 ## Start the workflow
 
 From the project folder, run:
