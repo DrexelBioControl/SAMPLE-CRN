@@ -1,4 +1,5 @@
-# `SAMPLE-CRN`: `S`emi `A`utomated `M`odel selection and `P`erformance prediction for `L`eaky `E`xperimental `C`hemical `R`eaction `N`etworks
+# `SAMPLE-CRN`: 
+# `S`emi `A`utomated `M`odel selection and `P`erformance prediction for `L`eaky `E`xperimental `C`hemical `R`eaction `N`etworks
 ## _A Python workflow for model selection, model validation, and performance prediction of leaky biochemical circuits._
 
 <p align="center">
@@ -9,12 +10,12 @@ Code 1 fits experimental time courses using candidate SBML models and selects
 a model. Code 2 uses the selected model and fitted parameters to calculate a
 user-selected performance metric.
 
+
 ## Start the workflow
 
 From the project folder, run:
 
 ```powershell
-conda activate SBMLtoODEpyWorkflow
 python .\Run_SAMPL.py
 ```
 
