@@ -1,0 +1,37 @@
+Rate Equations
+
+uRSDg' = k_txn*RSD_temp - kRz*uRSDg
+RSDg' = kRz*uRSDg - ksd*RSDg*IN + krev*I_RSDg*OUT - klkg*RSDg*F
+IN' = k_txn*IN_temp - ksd*RSDg*IN + krev*I_RSDg*OUT + kfsd*I_RSDg*F
+OUT' = ksd*RSDg*IN - kf_rep*OUT*DRL - krev*I_RSDg*OUT + klkg*RSDg*F + basal_frac*k_txn*RSD_temp
+DRL' = -kf_rep*OUT*DRL
+ROL' = kf_rep*OUT*DRL
+I_RSDg' = ksd*RSDg*IN - krev*I_RSDg*OUT - kfsd*I_RSDg*F
+F' = k_txn*F_temp - kfsd*I_RSDg*F + ksd*F_RSDg*IN - klkg*RSDg*F
+F_RSDg' = kfsd*I_RSDg*F - ksd*F_RSDg*IN + klkg*RSDg*F
+
+Rate Constants
+
+k_txn = 2.88770775e-03 | 1/s
+ksd = 4.66646580e-05 | 1/(nM*s)
+kfsd = 4.19245013e-04 | 1/(nM*s)
+krev = 2.88894438e-07 | 1/(nM*s)
+kf_rep = 1.59633050e-05 | 1/(nM*s)
+kRz = 1.82027592e-03 | 1/s
+klkg = 3.69172334e-09 | 1/(nM*s)
+basal_frac = 2.43808822e-01 | dimensionless
+
+Initial Conditions
+
+uRSDg = 0 | nM
+RSDg = 0 | nM
+IN = 0 | nM
+OUT = 0 | nM
+DRL = 500 | nM
+ROL = 0 | nM
+I_RSDg = 0 | nM
+F = 0 | nM
+F_RSDg = 0 | nM
+RSD_temp = 0 | nM
+IN_temp = 0 | nM
+F_temp = 0 | nM
