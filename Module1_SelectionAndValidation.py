@@ -110,8 +110,6 @@ import json                                                                   #|
 import math                                                                   #|
 import shutil                                                                 #|
 import sys                                                                    #|
-import xml.etree.ElementTree as ET                                            #|
-                                                                              #|
 from pathlib import Path                                                      #|
 #------------------------------------------------------------------------------
 
@@ -324,34 +322,6 @@ if __name__ == "__main__":
     ALL_CONDITIONS = list(config["all_conditions"])                                    #|
     # Fits every condition when the optional fit_conditions list is omitted.           #|
     FIT_CONDITIONS = list(config.get("fit_conditions", ALL_CONDITIONS))                #|
-    CONDITION_INFO = config["conditions"]                                              #|
-                                                                                       #|
-    DEFAULT_FIT_PARAMS = list(config["fit_params"])                                    #|
-                                                                                       #|
-    MODEL_FIT_PARAMS = {                                                               #|
-        str(model_name): [str(parameter_name) for parameter_name in parameter_names]   #|
-        for model_name, parameter_names in config.get(                                 #|
-            "model_fit_params",                                                        #|
-            {}                                                                         #|
-        ).items()                                                                      #|
-    }                                                                                  #|
-                                                                                       #|
-    CUSTOM_PARAM_BOUNDS = {                                                            #|
-        p: tuple(map(float, bounds))                                                   #|
-        for p, bounds in config["custom_param_bounds"].items()                         #|
-    }                                                                                  #|
-                                                                                       #|
-    MODEL_PARAM_BOUNDS = {                                                             #|
-        str(model_name): {                                                             #|
-            str(parameter_name): tuple(map(float, bounds))                             #|
-            for parameter_name, bounds in parameter_bounds.items()                     #|
-        }                                                                              #|
-        for model_name, parameter_bounds in config.get(                                #|
-            "model_param_bounds",                                                      #|
-            {}                                                                         #|
-        ).items()                                                                      #|
-    }                                                                                  #|
-                                                                                       #|
     MODEL_FIXED_PARAMETERS = {                                                         #|
         str(model_name): {                                                             #|
             str(parameter_name): float(value)                                          #|
@@ -360,28 +330,6 @@ if __name__ == "__main__":
         for model_name, parameter_values in config.get(                                #|
             "model_fixed_parameters",                                                  #|
             {}                                                                         #|
-        ).items()                                                                      #|
-    }                                                                                  #|
-                                                                                       #|
-    # Most models use the shared species IDs from the configuration. Models with       #|
-    # different SBML naming conventions can map each shared ID to their local ID.      #|
-    MODEL_SPECIES_ALIASES = {                                                          #|
-        str(model_name): {                                                             #|
-            str(shared_species_id): str(model_species_id)                              #|
-            for shared_species_id, model_species_id in species_aliases.items()         #|
-        }                                                                              #|
-        for model_name, species_aliases in config.get(                                 #|
-            "model_species_aliases",                                                   #|
-            {},                                                                        #|
-        ).items()                                                                      #|
-    }                                                                                  #|
-                                                                                       #|
-    # Most models use the shared observable. A model may provide its local output ID.  #|
-    MODEL_OBSERVABLE_IDS = {                                                           #|
-        str(model_name): str(observable_id)                                            #|
-        for model_name, observable_id in config.get(                                   #|
-            "model_observable_ids",                                                    #|
-            {},                                                                        #|
         ).items()                                                                      #|
     }                                                                                  #|
                                                                                        #|
@@ -410,8 +358,6 @@ if __name__ == "__main__":
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)                                        #|
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)                                        #|
                                                                                           #|
-    OBSERVABLE_ID = str(config["observable_id"])                                          #|
-                                                                                          #|
     DATA_SIGNAL_MULTIPLIER = float(config.get("data_signal_multiplier", 1.0))             #|
     MAX_REPORTER_NM = float(config.get("max_reporter_nm", DATA_SIGNAL_MULTIPLIER))        #|
                                                                                           #|
@@ -422,6 +368,15 @@ if __name__ == "__main__":
                                                                                           #|
     RTOL = float(config.get("rtol", 1e-6))                                                #|
     ATOL = float(config.get("atol", 1e-6))                                                #|
+                                                                                          #|
+    # Fitting and scoring both use the simulation and error definitions in                #|
+    # Module1_helpers. Bind this run's numerical settings once here, so that              #|
+    # every call below integrates with the same solver settings and time units.           #|
+    SOLVER = dict(                                                                        #|
+        model_time_units_per_minute=MODEL_TIME_UNITS_PER_MINUTE,                          #|
+        rtol=RTOL,                                                                        #|
+        atol=ATOL,                                                                        #|
+    )                                                                                     #|
                                                                                           #|
     row_end_map_config = config.get("row_end_map") or {}                                  #|
     row_end_map = {                                                                       #|
@@ -444,8 +399,6 @@ if __name__ == "__main__":
     # It needs a file named sbmltoodepy_solveivp_adapter.py in the project folder.            #|
     # This turns SBML to ODEs of the form dx/dt = f(x, p, t),                                 #|
     # and then uses solve_ivp to integrate the ODEs.                                          #|
-                                                                                              #|
-    from sbmltoodepy_solveivp_adapter import SBMLtoODEpySolveIVPModel                         #|
                                                                                               #|
     GENERATED_MODELS_DIR = BASE_DIR / config.get("generated_models_dir", "generated_models")  #|
     #------------------------------------------------------------------------------------------
@@ -483,58 +436,25 @@ if __name__ == "__main__":
     #-------------------------------------------------------------------------------------------------------------------
 
 
-    #-----------------------------------------------------------------------------------------------
-    def read_condition_column(condition_name):                                                     #|
-        return c1h.read_condition_column(                                                          #|
-            excel_data=excel_data,                                                                 #|
-            condition_name=condition_name,                                                         #|
-            condition_info=CONDITION_INFO,                                                         #|
-            data_signal_multiplier=DATA_SIGNAL_MULTIPLIER,                                         #|
-        )                                                                                          #|
-    #-----------------------------------------------------------------------------------------------
-
-
     #---------------------------------------------------------------------------------------------------------------
     # 7) AUTOMATIC TRANSIENT / PLATEAU CUTOFF + MANUAL FALLBACK TIME CUTOFF                                        #|
-    # Delegates to Module1_helpers.estimate_cutoff_index, which checks the optional                                #|
-    # minimum plateau threshold (cutoff_min_plateau_frac) and applies                                              #|
-    # cutoff_fallback_time_min when a curve stays below that threshold.                                            #|
-                                                                                                                   #|
-    def estimate_cutoff_index(                                                                                     #|
-        t,                                                                                                         #|
-        x,                                                                                                         #|
-        frac=CUTOFF_FRAC,                                                                                          #|
-        hold_points=CUTOFF_HOLD_POINTS,                                                                            #|
-        drift_tol=CUTOFF_DRIFT_TOL,                                                                                #|
-        min_plateau_frac=CUTOFF_MIN_PLATEAU_FRAC,                                                                  #|
-        max_reporter=MAX_REPORTER_NM,                                                                              #|
-        fallback_time=None,                                                                                        #|
-    ):                                                                                                             #|
-        return c1h.estimate_cutoff_index(                                                                          #|
-            t,                                                                                                     #|
-            x,                                                                                                     #|
-            frac=frac,                                                                                             #|
-            hold_points=hold_points,                                                                               #|
-            drift_tol=drift_tol,                                                                                   #|
-            min_plateau_frac=min_plateau_frac,                                                                     #|
-            max_reporter=max_reporter,                                                                             #|
-            fallback_time=fallback_time,                                                                           #|
-        )                                                                                                          #|
+    # The rule is Module1_helpers.estimate_cutoff_index. It checks the optional                                    #|
+    # minimum plateau threshold (cutoff_min_plateau_frac), applies                                                 #|
+    # cutoff_fallback_time_min when a curve stays below that threshold, and                                        #|
+    # otherwise cuts at the first sustained crossing of cutoff_frac * final level.                                 #|
+    # Section 8 applies it to every condition through c1h.build_dataset.                                           #|
     #---------------------------------------------------------------------------------------------------------------
 
 
     #---------------------------------------------------------------------------------------------------------------------------------------------
     # 8) BUILD DATASETS                                                                                                                          #|
-    # Each dataset dictionary joins together the measured trajectory, cutoff metadata,                                                           #|
-    # and condition-specific SBML initial values.                                                                                                #|
-                                                                                                                                                 #|
-    def build_dataset(condition_name):                                                                                                           #|
-        return c1h.build_dataset(condition_name=condition_name, excel_data=excel_data, config=config)                                            #|
+    # c1h.build_dataset joins together the measured trajectory, the cutoff                                                                       #|
+    # metadata from section 7, and the condition-specific SBML initial values.                                                                   #|
     #---------------------------------------------------------------------------------------------------------------------------------------------
 
 
     #-----------------------------------------------------------------------------------------------
-    datasets = [build_dataset(condition_name) for condition_name in FIT_CONDITIONS]                #|
+    datasets = [c1h.build_dataset(condition_name, excel_data, config) for condition_name in FIT_CONDITIONS]                #|
                                                                                                    #|
     # Find every condition that is not used for parameter fitting.                                 #|
     HELD_OUT_CONDITIONS = [                                                                        #|
@@ -544,7 +464,7 @@ if __name__ == "__main__":
     ]                                                                                              #|
                                                                                                    #|
     # Build prediction-only datasets for all conditions omitted from fitting.                      #|
-    HELD_OUT_DATASETS = [build_dataset(condition_name) for condition_name in HELD_OUT_CONDITIONS]  #|
+    HELD_OUT_DATASETS = [c1h.build_dataset(condition_name, excel_data, config) for condition_name in HELD_OUT_CONDITIONS]  #|
                                                                                                    #|
     # Shows the conditions, point counts, and cutoff decisions.                                    #|
     print(f"\nFitting conditions: {len(datasets)}")                                                #|
@@ -624,253 +544,38 @@ if __name__ == "__main__":
     #--------------------------------------------------------------------------------------
     # 10) MODEL-SPECIFIC PARAMETER SETUP                                                  #|
     # Most candidate mechanisms share a common parameter set. Future models may           #|
-    # contain one or more additional leak parameters. This block starts from the          #|
-    # shared settings and then applies any model-specific additions or overrides.         #|
-                                                                                          #|
-    def get_model_fit_setup(model_name):                                                  #|
-        # Purpose of function:                                                            #|
-        # Assemble the parameter rules for one candidate model.                           #|
-                                                                                          #|
-        # Shared values keep comparisons consistent. Model-specific entries allow a       #|
-        # genuine leak model to add a parameter such as klkg without forcing that         #|
-        # parameter to exist in every other SBML file.                                    #|
-                                                                                          #|
-        fit_params = list(MODEL_FIT_PARAMS.get(model_name, DEFAULT_FIT_PARAMS))           #|
-                                                                                          #|
-        parameter_bounds = {                                                              #|
-            p: tuple(bounds)                                                              #|
-            for p, bounds in CUSTOM_PARAM_BOUNDS.items()                                  #|
-        }                                                                                 #|
-                                                                                          #|
-        parameter_bounds.update(                                                          #|
-            MODEL_PARAM_BOUNDS.get(                                                       #|
-                model_name,                                                               #|
-                {}                                                                        #|
-            )                                                                             #|
-        )                                                                                 #|
-                                                                                          #|
-        missing_bounds = [p for p in fit_params if p not in parameter_bounds]             #|
-                                                                                          #|
-        if missing_bounds:                                                                #|
-            raise ValueError(                                                             #|
-                f"{model_name}: missing bounds: " + ", ".join(missing_bounds)             #|
-            )                                                                             #|
-                                                                                          #|
-        for p in fit_params:                                                              #|
-            lower, upper = parameter_bounds[p]                                            #|
-                                                                                          #|
-            if not (lower > 0 and upper > lower):                                         #|
-                raise ValueError(                                                         #|
-                    f"{model_name}: log10 fitting requires "                              #|
-                    f"0 < lower < upper for {p}; "                                        #|
-                    f"received ({lower}, {upper})."                                       #|
-                )                                                                         #|
-                                                                                          #|
-        return (fit_params, parameter_bounds)                                             #|
+    # contain one or more additional leak parameters. c1h.get_model_fit_setup             #|
+    # starts from the shared settings (fit_params, custom_param_bounds) and then          #|
+    # applies any model-specific additions or overrides (model_fit_params,                #|
+    # model_param_bounds), checking that every fitted parameter has bounds with           #|
+    # 0 < lower < upper, as log10 fitting requires. c1h.get_model_species_setup           #|
+    # maps the shared species interface onto one model's SBML IDs.                        #|
     #--------------------------------------------------------------------------------------
 
 
-    #--------------------------------------------------------------------------------
-    def get_model_species_setup(model_name):                                        #|
-        # Map the shared experimental species interface onto one model's SBML IDs.  #|
-        species_aliases = dict(                                                     #|
-            MODEL_SPECIES_ALIASES.get(                                              #|
-                model_name,                                                         #|
-                {},                                                                 #|
-            )                                                                       #|
-        )                                                                           #|
-                                                                                    #|
-        observable_id = MODEL_OBSERVABLE_IDS.get(model_name, OBSERVABLE_ID)         #|
-                                                                                    #|
-        return species_aliases, observable_id                                       #|
-    #--------------------------------------------------------------------------------
-
-
     #------------------------------------------------------------------------------
-    # 11) SBML VALIDATION HELPERS                                                 #|
-    # Before an expensive optimization begins, the script checks that the SBML    #|
-    # contains every species needed for the experimental conditions, the chosen   #|
-    # observable, and every configured fitted or fixed parameter.                 #|
-                                                                                  #|
-    def strip_namespace(tag):                                                     #|
-        return tag.split("}", 1)[-1]                                              #|
+    # 11) SBML VALIDATION                                                         #|
+    # Before an expensive optimization begins, c1h.validate_and_load_model checks #|
+    # that the SBML contains every species needed for the experimental conditions,#|
+    # the chosen observable, and every configured fitted or fixed parameter, then #|
+    # generates and loads its ODE adapter. Section 15 calls it once per candidate.#|
     #------------------------------------------------------------------------------
-
-
-    #---------------------------------------------------------------------------------------------------------------
-    def inspect_sbml(model_file):                                                                                  #|
-        # ElementTree gives a lightweight inventory before SBMLtoODEpy generates the executable Python ODE model.  #|
-        tree = ET.parse(model_file)                                                                                #|
-                                                                                                                   #|
-        species_ids = []                                                                                           #|
-        global_parameter_ids = []                                                                                  #|
-        reaction_ids = []                                                                                          #|
-                                                                                                                   #|
-        for element in tree.getroot().iter():                                                                      #|
-            element_type = strip_namespace(element.tag)                                                            #|
-            element_id = element.attrib.get("id")                                                                  #|
-                                                                                                                   #|
-            if not element_id:                                                                                     #|
-                continue                                                                                           #|
-                                                                                                                   #|
-            if element_type == "species":                                                                          #|
-                species_ids.append(element_id)                                                                     #|
-                                                                                                                   #|
-            elif element_type == "parameter":                                                                      #|
-                global_parameter_ids.append(element_id)                                                            #|
-                                                                                                                   #|
-            elif element_type == "reaction":                                                                       #|
-                reaction_ids.append(element_id)                                                                    #|
-                                                                                                                   #|
-        return {                                                                                                   #|
-            "species_ids": species_ids,                                                                            #|
-            "global_parameter_ids": global_parameter_ids,                                                          #|
-            "reaction_ids": reaction_ids,                                                                          #|
-        }                                                                                                          #|
-    #---------------------------------------------------------------------------------------------------------------
-
-
-    #-------------------------------------------------------------------------------------------------------
-    def validate_model(model_file):                                                                        #|
-        # Purpose of function:                                                                             #|
-        # Validate that the SBML file contains all species and parameters needed for the fitting process.  #|
-                                                                                                           #|
-        model_name = args.model_name or model_file.stem                                                    #|
-                                                                                                           #|
-        (model_fit_params, _) = get_model_fit_setup(model_name)                                            #|
-                                                                                                           #|
-        fixed_parameters = MODEL_FIXED_PARAMETERS.get(                                                     #|
-            model_name,                                                                                    #|
-            {},                                                                                            #|
-        )                                                                                                  #|
-                                                                                                           #|
-        inventory = inspect_sbml(model_file)                                                               #|
-                                                                                                           #|
-        species_aliases, observable_id = get_model_species_setup(model_name)                               #|
-                                                                                                           #|
-        required_species = {observable_id}                                                                 #|
-                                                                                                           #|
-        # Validate species required for both fitting and held-out prediction.                              #|
-        for d in datasets + HELD_OUT_DATASETS:                                                             #|
-            required_species.update(                                                                       #|
-                species_aliases.get(species_id, species_id)                                                #|
-                for species_id in d["initial_values"]                                                      #|
-            )                                                                                              #|
-                                                                                                           #|
-        missing_species = sorted(required_species.difference(inventory["species_ids"]))                    #|
-                                                                                                           #|
-        required_parameters = set(model_fit_params)                                                        #|
-        required_parameters.update(fixed_parameters)                                                       #|
-                                                                                                           #|
-        missing_params = sorted(                                                                           #|
-            parameter_name                                                                                 #|
-            for parameter_name in required_parameters                                                      #|
-            if parameter_name not in inventory["global_parameter_ids"]                                     #|
-        )                                                                                                  #|
-                                                                                                           #|
-        if missing_species or missing_params:                                                              #|
-            messages = []                                                                                  #|
-                                                                                                           #|
-            if missing_species:                                                                            #|
-                messages.append("missing species: " + ", ".join(missing_species))                          #|
-                                                                                                           #|
-            if missing_params:                                                                             #|
-                messages.append("missing configured global parameters: " + ", ".join(missing_params))      #|
-                                                                                                           #|
-            raise ValueError(f"{model_file.name}: " + "; ".join(messages))                                 #|
-                                                                                                           #|
-        try:                                                                                               #|
-            model = SBMLtoODEpySolveIVPModel(                                                              #|
-                sbml_file=model_file,                                                                      #|
-                generated_models_dir=GENERATED_MODELS_DIR,                                                 #|
-            )                                                                                              #|
-        except Exception as exc:                                                                           #|
-            raise RuntimeError(                                                                            #|
-                f"SBMLtoODEpy could not generate/import {model_file.name}: {exc}"                          #|
-            ) from exc                                                                                     #|
-                                                                                                           #|
-        # Attach the model-specific interface so every downstream simulation uses                          #|
-        # the correct SBML species and observable without changing the datasets.                           #|
-        model.configured_species_aliases = species_aliases                                                 #|
-        model.configured_observable_id = observable_id                                                     #|
-                                                                                                           #|
-        return model, inventory                                                                            #|
-    #-------------------------------------------------------------------------------------------------------
 
 
     #-----------------------------------------------------------------------------------------------------------------------
-    # 12) SIMULATION HELPERS                                                                                               #|
-    # The SBML file is converted once into a Python class.                                                                 #|
-    # For every experimental condition, the adapter creates a fresh instance,                                              #|
-    # applies that condition's initial species concentrations and the current trial parameters,                            #|
-    # and asks solve_ivp/LSODA for the trajectory at the exact experimental times.                                         #|
-                                                                                                                           #|
-                                                                                                                           #|
-    def predict(rr, dataset, params, fixed_parameters):                                                                    #|
-        # Purpose of function:                                                                                             #|
-        # Simulate one condition and return the configured observable.                                                     #|
-                                                                                                                           #|
-        # The variable name ``rr`` is retained so the rest of the established fitting code changes as little as possible.  #|
-        # It now holds an SBMLtoODEpySolveIVPModel adapter rather than a SBMLtoODEpy/solve_ivp object.                     #|
-                                                                                                                           #|
-        t_eval_min = np.asarray(dataset["t_exp"], dtype=float)                                                             #|
-        t_eval_model = t_eval_min * MODEL_TIME_UNITS_PER_MINUTE                                                            #|
-                                                                                                                           #|
-        if t_eval_model[-1] <= t_eval_model[0]:                                                                            #|
-            return np.full_like(t_eval_min, 1e9, dtype=float)                                                              #|
-                                                                                                                           #|
-        try:                                                                                                               #|
-            # Translate shared condition IDs into this model's local SBML IDs.                                             #|
-            model_initial_values = {                                                                                       #|
-                rr.configured_species_aliases.get(species_id, species_id): value                                           #|
-                for species_id, value in dataset["initial_values"].items()                                                 #|
-            }                                                                                                              #|
-                                                                                                                           #|
-            # Ignore shared defaults that do not belong to this model. Fitted and                                          #|
-            # fixed parameters are still validated before optimization begins.                                             #|
-            model_parameters = {                                                                                           #|
-                parameter_id: value                                                                                        #|
-                for parameter_id, value in params.items()                                                                  #|
-                if parameter_id in rr.parameter_ids                                                                        #|
-            }                                                                                                              #|
-                                                                                                                           #|
-            prediction = rr.simulate(                                                                                      #|
-                initial_values=model_initial_values,                                                                       #|
-                parameters=model_parameters,                                                                               #|
-                fixed_parameters=fixed_parameters,                                                                         #|
-                t_eval=t_eval_model,                                                                                       #|
-                observable_id=rr.configured_observable_id,                                                                 #|
-                method="LSODA",                                                                                            #|
-                rtol=RTOL,                                                                                                 #|
-                atol=ATOL,                                                                                                 #|
-            )                                                                                                              #|
-        except Exception as exc:                                                                                           #|
-            # A finite penalty lets least_squares reject a bad parameter region                                            #|
-            # without terminating the entire Sobol multistart fit.                                                         #|
-                                                                                                                           #|
-            # The first failure is printed so a systematic model or programming error                                      #|
-            # is not silently mistaken for an unsuccessful parameter combination.                                          #|
-            # Later failures remain quiet to avoid printing thousands of messages.                                         #|
-            if not hasattr(predict, "first_error_reported"):                                                               #|
-                print(                                                                                                     #|
-                    "\nFirst simulation failure: "                                                                         #|
-                    f"{type(exc).__name__}: {exc}"                                                                         #|
-                )                                                                                                          #|
-                predict.first_error_reported = True                                                                        #|
-                                                                                                                           #|
-            return np.full_like(t_eval_min, 1e9, dtype=float)                                                              #|
-                                                                                                                           #|
-        prediction = np.asarray(prediction, dtype=float)                                                                   #|
-                                                                                                                           #|
-        if prediction.shape != t_eval_min.shape or np.any(~np.isfinite(prediction)):                                       #|
-            return np.full_like(t_eval_min, 1e9, dtype=float)                                                              #|
-                                                                                                                           #|
-        return prediction                                                                                                  #|
+    # 12) SIMULATION                                                                                                       #|
+    # c1h.predict simulates one condition. The SBML file is converted once into a                                          #|
+    # Python class; for every experimental condition the adapter creates a fresh                                           #|
+    # instance, applies that condition's initial species concentrations and the                                            #|
+    # current trial parameters, and asks solve_ivp/LSODA for the trajectory at the                                         #|
+    # exact experimental times. A failed or non-finite solve returns a large                                               #|
+    # penalty, so least_squares can reject a bad parameter region without                                                  #|
+    # stopping the whole Sobol multistart fit.                                                                             #|
     #-----------------------------------------------------------------------------------------------------------------------
 
 
     #-------------------------------------------------------------------------------------------------
-    # 13) RESIDUAL AND RMSE FUNCTIONS                                                                #|
+    # 13) RESIDUAL AND RMSE DEFINITIONS                                                              #|
     # The optimizer sees normalized residuals rather than raw concentration errors.                  #|
     # For one curve:                                                                                 #|
     #                                                                                                #|
@@ -880,52 +585,12 @@ if __name__ == "__main__":
     # Dividing by max(experiment) prevents large-amplitude curves from dominating.                   #|
     # Dividing by sqrt(N) gives each trajectory approximately equal total weight                     #|
     # even when curves contain different numbers of fitted time points.                              #|
-                                                                                                     #|
-    def compute_normalized_residual(rr, dataset, params, fixed_parameters):                          #|
-        x_model = predict(rr=rr, dataset=dataset, params=params, fixed_parameters=fixed_parameters)  #|
-                                                                                                     #|
-        res = x_model - dataset["x_exp"]                                                             #|
-                                                                                                     #|
-        scale = (np.max(dataset["x_exp"]) if np.max(dataset["x_exp"]) > 0 else 1.0)                  #|
-                                                                                                     #|
-        points = len(dataset["x_exp"])                                                               #|
-                                                                                                     #|
-        return res / scale / np.sqrt(points)                                                         #|
+    #                                                                                                #|
+    # c1h.compute_normalized_residual is the quantity the optimizer minimises, and                   #|
+    # c1h.compute_rmse, c1h.compute_normalized_rmse and c1h.compute_global_rmse are                  #|
+    # the scores reported below. Both now come from the same file, so the quantity                   #|
+    # being minimised and the quantity being reported cannot drift apart.                            #|
     #-------------------------------------------------------------------------------------------------
-
-
-    #-------------------------------------------------------------------------------------------------
-    def compute_rmse(rr, dataset, params, fixed_parameters):                                         #|
-        x_model = predict(rr=rr, dataset=dataset, params=params, fixed_parameters=fixed_parameters)  #|
-                                                                                                     #|
-        return float(np.sqrt(np.mean((x_model - dataset["x_exp"]) ** 2)))                            #|
-    #-------------------------------------------------------------------------------------------------
-
-
-    #---------------------------------------------------------------------------------------------------
-    def compute_normalized_rmse(rr, dataset, params, fixed_parameters):                                #|
-        rmse = compute_rmse(rr=rr, dataset=dataset, params=params, fixed_parameters=fixed_parameters)  #|
-                                                                                                       #|
-        scale = (np.max(dataset["x_exp"]) if np.max(dataset["x_exp"]) > 0 else 1.0)                    #|
-                                                                                                       #|
-        return float(rmse / scale)                                                                     #|
-    #---------------------------------------------------------------------------------------------------
-
-
-    #------------------------------------------------------------------------------
-    def compute_global_rmse(rr, dataset_list, params, fixed_parameters):          #|
-        all_residuals = np.concatenate([                                          #|
-            compute_normalized_residual(                                          #|
-                rr=rr,                                                            #|
-                dataset=d,                                                        #|
-                params=params,                                                    #|
-                fixed_parameters=fixed_parameters,                                #|
-            )                                                                     #|
-            for d in dataset_list                                                 #|
-        ])                                                                        #|
-                                                                                  #|
-        return float(np.sqrt(np.mean(all_residuals ** 2)))                        #|
-    #------------------------------------------------------------------------------
 
 
     #----------------------------------------------------------------------------------------------------
@@ -939,7 +604,7 @@ if __name__ == "__main__":
         model_name = args.model_name or model_file.stem                                                 #|
         output_stem = f"{OUTPUT_PREFIX}{model_name}"                                                    #|
                                                                                                         #|
-        (model_fit_params, model_param_bounds) = get_model_fit_setup(model_name)                        #|
+        (model_fit_params, model_param_bounds) = c1h.get_model_fit_setup(config, model_name)            #|
                                                                                                         #|
         # Convert physical bounds into log10 space once.                                                #|
         # Every Sobol point and every optimizer step below uses this transformed coordinate system.     #|
@@ -1153,7 +818,13 @@ if __name__ == "__main__":
                                                                                            #|
             # Validate and generate/repair the model's Python equations ONCE in            #|
             # the main process before submitting Sobol starts to worker processes.         #|
-            rr, inventory = validate_model(model_file)                                     #|
+            rr, inventory = c1h.validate_and_load_model(                                   #|
+                model_file=model_file,                                                     #|
+                model_name=args.model_name or model_file.stem,                             #|
+                config=config,                                                             #|
+                datasets=datasets + HELD_OUT_DATASETS,                                     #|
+                generated_models_dir=GENERATED_MODELS_DIR,                                 #|
+            )                                                                              #|
                                                                                            #|
             result = fit_or_load_model(                                                    #|
                 model_file=model_file,                                                     #|
@@ -1207,17 +878,18 @@ if __name__ == "__main__":
         fitted_predictions = {}                                                                          #|
                                                                                                          #|
         for d in datasets:                                                                               #|
-            prediction = predict(rr=rr, dataset=d, params=params, fixed_parameters=fixed_parameters)     #|
+            prediction = c1h.predict(                                                                    #|
+                rr=rr, dataset=d, params=params, fixed_parameters=fixed_parameters, **SOLVER             #|
+            )                                                                                            #|
                                                                                                          #|
             fitted_predictions[d["name"]] = prediction                                                   #|
                                                                                                          #|
-            raw_rmse = compute_rmse(rr=rr, dataset=d, params=params, fixed_parameters=fixed_parameters)  #|
+            raw_rmse = c1h.compute_rmse(                                                                 #|
+                rr=rr, dataset=d, params=params, fixed_parameters=fixed_parameters, **SOLVER             #|
+            )                                                                                            #|
                                                                                                          #|
-            normalized_rmse = compute_normalized_rmse(                                                   #|
-                rr=rr,                                                                                   #|
-                dataset=d,                                                                               #|
-                params=params,                                                                           #|
-                fixed_parameters=fixed_parameters,                                                       #|
+            normalized_rmse = c1h.compute_normalized_rmse(                                               #|
+                rr=rr, dataset=d, params=params, fixed_parameters=fixed_parameters, **SOLVER             #|
             )                                                                                            #|
                                                                                                          #|
             per_curve_rows.append({                                                                      #|
@@ -1229,19 +901,22 @@ if __name__ == "__main__":
                                                                                                          #|
         # Predict every held-out condition using the fitted parameters.                                  #|
         for d in HELD_OUT_DATASETS:                                                                      #|
-            prediction = predict(rr=rr, dataset=d, params=params, fixed_parameters=fixed_parameters)     #|
+            prediction = c1h.predict(                                                                    #|
+                rr=rr, dataset=d, params=params, fixed_parameters=fixed_parameters, **SOLVER             #|
+            )                                                                                            #|
                                                                                                          #|
             # Save the held-out trajectory for later export.                                             #|
             held_out_predictions[d["name"]] = prediction                                                 #|
                                                                                                          #|
-            # Calculate raw held-out prediction error.                                                   #|
-            raw_rmse = float(np.sqrt(np.mean((prediction - d["x_exp"]) ** 2)))                           #|
+            # Score the prediction with the same definitions as the fitted                               #|
+            # conditions above, so a held-out error means the same thing.                                #|
+            raw_rmse = c1h.compute_rmse(                                                                 #|
+                rr=rr, dataset=d, params=params, fixed_parameters=fixed_parameters, **SOLVER             #|
+            )                                                                                            #|
                                                                                                          #|
-            # Get the experimental scale used for normalization.                                         #|
-            scale = (np.max(d["x_exp"]) if np.max(d["x_exp"]) > 0 else 1.0)                              #|
-                                                                                                         #|
-            # Calculate normalized held-out prediction error.                                            #|
-            normalized_rmse = float(raw_rmse / scale)                                                    #|
+            normalized_rmse = c1h.compute_normalized_rmse(                                               #|
+                rr=rr, dataset=d, params=params, fixed_parameters=fixed_parameters, **SOLVER             #|
+            )                                                                                            #|
                                                                                                          #|
             # Save the error statistics for this held-out condition.                                     #|
             held_out_rows.append({                                                                       #|
@@ -1274,11 +949,9 @@ if __name__ == "__main__":
         else:                                                                                            #|
             held_out_normalized_rmse = np.nan                                                            #|
                                                                                                          #|
-        global_normalized_rmse = compute_global_rmse(                                                    #|
-            rr=rr,                                                                                       #|
-            dataset_list=datasets,                                                                       #|
-            params=params,                                                                               #|
-            fixed_parameters=fixed_parameters,                                                           #|
+        global_normalized_rmse = c1h.compute_global_rmse(                                                #|
+            rr=rr, dataset_list=datasets, params=params,                                                 #|
+            fixed_parameters=fixed_parameters, **SOLVER                                                  #|
         )                                                                                                #|
                                                                                                          #|
         # Shows the model score; the saved files keep the per-condition errors.                          #|
