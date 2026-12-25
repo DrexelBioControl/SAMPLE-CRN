@@ -1,0 +1,30 @@
+{
+  "run_name": "fit_FuelPerturbation_models0_to_3",
+  "selection_metric": "global_normalized_rmse",
+  "model_name": "model3_misfoldedgate_fuel",
+  "model_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\models\\model3_misfoldedgate_fuel.xml",
+  "archived_model_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem2_FitFuelPerturbationData_200min\\selected_model.xml",
+  "fit_conditions": [
+    "Condition 1",
+    "Condition 2",
+    "Condition 3",
+    "Condition 4",
+    "Condition 5",
+    "Condition 6"
+  ],
+  "all_conditions": [
+    "Condition 1",
+    "Condition 2",
+    "Condition 3",
+    "Condition 4",
+    "Condition 5",
+    "Condition 6"
+  ],
+  "fit_results_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem2_FitFuelPerturbationData_200min\\model3_misfoldedgate_fuel_fit.npz",
+  "fitted_parameters_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem2_FitFuelPerturbationData_200min\\model3_misfoldedgate_fuel_parameters.csv",
+  "global_normalized_rmse": 0.00411460772475043,
+  "held_out_normalized_rmse": null,
+  "observable_id": "ROL",
+  "species_aliases": {},
+  "model_time_units_per_minute": 60.0
+}

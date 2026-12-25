@@ -1,0 +1,136 @@
+{
+  "model_name": "model0_transcriptional",
+  "model_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData\\selected_model.xml",
+  "figures_dir": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\figures\\Problem1_FitFuelAbsentData",
+  "output_prefix": "",
+  "validation_scope": "Selected-model LOO: the model identity is fixed before these folds; model selection is not cross-validated.",
+  "condition_pool": [
+    "Condition1",
+    "Condition2",
+    "Condition3",
+    "Condition4",
+    "Condition5",
+    "Condition6"
+  ],
+  "number_of_folds": 6,
+  "folds": [
+    {
+      "fold": 1,
+      "model": "model0_transcriptional",
+      "held_out_condition": "Condition1",
+      "fit_conditions": [
+        "Condition2",
+        "Condition3",
+        "Condition4",
+        "Condition5",
+        "Condition6"
+      ],
+      "raw_rmse": 23.932093667286537,
+      "normalized_rmse": 0.30023216879844966,
+      "training_normalized_rmse": 0.0068684201179553235,
+      "optimizer_success": true,
+      "config_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData\\loo_01_fitting_settings.json",
+      "results_dir": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData",
+      "fit_results_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData\\loo_01_model0_transcriptional_fit.npz"
+    },
+    {
+      "fold": 2,
+      "model": "model0_transcriptional",
+      "held_out_condition": "Condition2",
+      "fit_conditions": [
+        "Condition1",
+        "Condition3",
+        "Condition4",
+        "Condition5",
+        "Condition6"
+      ],
+      "raw_rmse": 13.251453776001274,
+      "normalized_rmse": 0.09901208067834352,
+      "training_normalized_rmse": 0.012529287703565,
+      "optimizer_success": true,
+      "config_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData\\loo_02_fitting_settings.json",
+      "results_dir": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData",
+      "fit_results_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData\\loo_02_model0_transcriptional_fit.npz"
+    },
+    {
+      "fold": 3,
+      "model": "model0_transcriptional",
+      "held_out_condition": "Condition3",
+      "fit_conditions": [
+        "Condition1",
+        "Condition2",
+        "Condition4",
+        "Condition5",
+        "Condition6"
+      ],
+      "raw_rmse": 66.41878163162905,
+      "normalized_rmse": 0.3108810514492615,
+      "training_normalized_rmse": 0.009518760142033246,
+      "optimizer_success": true,
+      "config_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData\\loo_03_fitting_settings.json",
+      "results_dir": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData",
+      "fit_results_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData\\loo_03_model0_transcriptional_fit.npz"
+    },
+    {
+      "fold": 4,
+      "model": "model0_transcriptional",
+      "held_out_condition": "Condition4",
+      "fit_conditions": [
+        "Condition1",
+        "Condition2",
+        "Condition3",
+        "Condition5",
+        "Condition6"
+      ],
+      "raw_rmse": 29.8532520057494,
+      "normalized_rmse": 0.06367907953718117,
+      "training_normalized_rmse": 0.01216012303272419,
+      "optimizer_success": true,
+      "config_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData\\loo_04_fitting_settings.json",
+      "results_dir": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData",
+      "fit_results_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData\\loo_04_model0_transcriptional_fit.npz"
+    },
+    {
+      "fold": 5,
+      "model": "model0_transcriptional",
+      "held_out_condition": "Condition5",
+      "fit_conditions": [
+        "Condition1",
+        "Condition2",
+        "Condition3",
+        "Condition4",
+        "Condition6"
+      ],
+      "raw_rmse": 12.677578029374963,
+      "normalized_rmse": 0.02701917045429821,
+      "training_normalized_rmse": 0.011830160731587642,
+      "optimizer_success": true,
+      "config_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData\\loo_05_fitting_settings.json",
+      "results_dir": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData",
+      "fit_results_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData\\loo_05_model0_transcriptional_fit.npz"
+    },
+    {
+      "fold": 6,
+      "model": "model0_transcriptional",
+      "held_out_condition": "Condition6",
+      "fit_conditions": [
+        "Condition1",
+        "Condition2",
+        "Condition3",
+        "Condition4",
+        "Condition5"
+      ],
+      "raw_rmse": 18.16595888678686,
+      "normalized_rmse": 0.03895861851567319,
+      "training_normalized_rmse": 0.011699044222785001,
+      "optimizer_success": true,
+      "config_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData\\loo_06_fitting_settings.json",
+      "results_dir": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData",
+      "fit_results_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData\\loo_06_model0_transcriptional_fit.npz"
+    }
+  ],
+  "cumulative_plots": {
+    "loo_grid_figure": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\figures\\Problem1_FitFuelAbsentData\\model0_transcriptional_loo_grid.png",
+    "loo_cost_overlay_figure": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\figures\\Problem1_FitFuelAbsentData\\model0_transcriptional_loo_cost_overlay.png"
+  }
+}

@@ -1,0 +1,323 @@
+
+Code 1 | fit_FuelPerturbation_models0_to_3 | mode=fit
+Settings: C:\Users\namhn\GitHub Projects\SAMPLE-CRN\results\Problem2_FitFuelPerturbationData_200min\fitting_settings.json
+Data: ctrsd_FuelPerturbation.xls | sheet=All Data
+Models: model0_transcriptional, model1_activegate_fuel, model2_inactivegate_fuel, model3_misfoldedgate_fuel
+
+Fitting conditions: 6
+  Condition 1: t_end=199.33 min | 261 fit / 2246 excluded | source=manual (200 min)
+  Condition 2: t_end=797.92 min | 1042 fit / 1465 excluded | source=auto_plateau
+  Condition 3: t_end=347.30 min | 454 fit / 2053 excluded | source=auto_plateau
+  Condition 4: t_end=529.58 min | 692 fit / 1815 excluded | source=auto_plateau
+  Condition 5: t_end=227.70 min | 298 fit / 2209 excluded | source=auto_plateau
+  Condition 6: t_end=131.10 min | 172 fit / 2335 excluded | source=auto_plateau
+Held-out conditions: 0
+
+Model 1/4: model0_transcriptional
+Fitting 7 parameters from 64 Sobol starts using 8 parallel workers.
+C:\Users\namhn\anaconda3\envs\SBMLtoODEpyWorkflow\lib\site-packages\sbmltoodepy\modelclasses.py:208: Warning: Attempted to set a constant species
+  warnings.warn("Attempted to set a constant species", Warning)
+C:\Users\namhn\anaconda3\envs\SBMLtoODEpyWorkflow\lib\site-packages\sbmltoodepy\modelclasses.py:208: Warning: Attempted to set a constant species
+  warnings.warn("Attempted to set a constant species", Warning)
+C:\Users\namhn\anaconda3\envs\SBMLtoODEpyWorkflow\lib\site-packages\sbmltoodepy\modelclasses.py:208: Warning: Attempted to set a constant species
+  warnings.warn("Attempted to set a constant species", Warning)
+C:\Users\namhn\anaconda3\envs\SBMLtoODEpyWorkflow\lib\site-packages\sbmltoodepy\modelclasses.py:208: Warning: Attempted to set a constant species
+  warnings.warn("Attempted to set a constant species", Warning)
+C:\Users\namhn\anaconda3\envs\SBMLtoODEpyWorkflow\lib\site-packages\sbmltoodepy\modelclasses.py:208: Warning: Attempted to set a constant species
+  warnings.warn("Attempted to set a constant species", Warning)
+C:\Users\namhn\anaconda3\envs\SBMLtoODEpyWorkflow\lib\site-packages\sbmltoodepy\modelclasses.py:208: Warning: Attempted to set a constant species
+  warnings.warn("Attempted to set a constant species", Warning)
+C:\Users\namhn\anaconda3\envs\SBMLtoODEpyWorkflow\lib\site-packages\sbmltoodepy\modelclasses.py:208: Warning: Attempted to set a constant species
+  warnings.warn("Attempted to set a constant species", Warning)
+C:\Users\namhn\anaconda3\envs\SBMLtoODEpyWorkflow\lib\site-packages\sbmltoodepy\modelclasses.py:208: Warning: Attempted to set a constant species
+  warnings.warn("Attempted to set a constant species", Warning)
+  [1/64] Start #2 | cost = 2.9723e-02 | success = True | elapsed = 16.6s
+  [2/64] Start #6 | cost = 8.1071e-02 | success = True | elapsed = 17.8s
+  [3/64] Start #4 | cost = 2.9920e-02 | success = True | elapsed = 19.1s
+  [4/64] Start #7 | cost = 3.9502e-02 | success = True | elapsed = 22.3s
+  [5/64] Start #1 | cost = 2.9703e-02 | success = True | elapsed = 28.1s
+  [6/64] Start #5 | cost = 3.2210e-02 | success = True | elapsed = 28.7s
+  [7/64] Start #9 | cost = 2.9364e-02 | success = True | elapsed = 28.8s
+  [8/64] Start #3 | cost = 3.4854e-02 | success = True | elapsed = 32.1s
+  [9/64] Start #8 | cost = 3.0551e-02 | success = True | elapsed = 32.2s
+  [10/64] Start #16 | cost = 3.8153e-02 | success = True | elapsed = 38.0s
+  [11/64] Start #12 | cost = 4.4788e-02 | success = True | elapsed = 41.4s
+  [12/64] Start #13 | cost = 2.9669e-02 | success = True | elapsed = 42.7s
+  [13/64] Start #17 | cost = 3.8552e-02 | success = True | elapsed = 42.7s
+  [14/64] Start #11 | cost = 3.2472e-02 | success = True | elapsed = 45.5s
+  [15/64] Start #10 | cost = 3.1472e-02 | success = True | elapsed = 50.0s
+  [16/64] Start #19 | cost = 3.5102e-02 | success = True | elapsed = 58.9s
+  [17/64] Start #15 | cost = 2.9710e-02 | success = True | elapsed = 59.1s
+  [18/64] Start #14 | cost = 2.9938e-02 | success = True | elapsed = 59.3s
+  [19/64] Start #20 | cost = 3.0971e-02 | success = True | elapsed = 60.9s
+  [20/64] Start #18 | cost = 2.9841e-02 | success = True | elapsed = 62.9s
+  [21/64] Start #22 | cost = 5.5361e-02 | success = True | elapsed = 64.1s
+  [22/64] Start #21 | cost = 3.0002e-02 | success = True | elapsed = 70.0s
+  [23/64] Start #25 | cost = 2.9522e-02 | success = True | elapsed = 73.8s
+  [24/64] Start #23 | cost = 3.1380e-02 | success = True | elapsed = 73.8s
+  [25/64] Start #29 | cost = 3.8098e-02 | success = True | elapsed = 74.4s
+  [26/64] Start #28 | cost = 3.0115e-02 | success = True | elapsed = 76.2s
+  [27/64] Start #24 | cost = 2.9712e-02 | success = True | elapsed = 78.9s
+  [28/64] Start #27 | cost = 3.1514e-02 | success = True | elapsed = 83.3s
+  [29/64] Start #26 | cost = 2.9650e-02 | success = True | elapsed = 84.0s
+  [30/64] Start #32 | cost = 2.9331e-02 | success = True | elapsed = 97.7s
+  [31/64] Start #30 | cost = 3.0277e-02 | success = True | elapsed = 97.8s
+  [32/64] Start #34 | cost = 4.5979e-02 | success = True | elapsed = 98.1s
+  [33/64] Start #35 | cost = 2.9940e-02 | success = True | elapsed = 101.5s
+  [34/64] Start #37 | cost = 3.0233e-02 | success = True | elapsed = 102.8s
+  [35/64] Start #31 | cost = 4.7137e-02 | success = True | elapsed = 104.2s
+  [36/64] Start #36 | cost = 3.4437e-02 | success = True | elapsed = 107.8s
+  [37/64] Start #39 | cost = 1.7062e-01 | success = True | elapsed = 108.2s
+  [38/64] Start #41 | cost = 3.0964e-02 | success = True | elapsed = 117.6s
+  [39/64] Start #38 | cost = 7.7441e-02 | success = True | elapsed = 119.5s
+  [40/64] Start #33 | cost = 3.0245e-02 | success = True | elapsed = 122.6s
+  [41/64] Start #40 | cost = 2.9659e-02 | success = True | elapsed = 123.5s
+  [42/64] Start #43 | cost = 2.9788e-02 | success = True | elapsed = 126.0s
+  [43/64] Start #45 | cost = 4.0189e-02 | success = True | elapsed = 127.4s
+  [44/64] Start #42 | cost = 2.9913e-02 | success = True | elapsed = 130.4s
+  [45/64] Start #44 | cost = 3.0343e-02 | success = True | elapsed = 130.9s
+  [46/64] Start #48 | cost = 2.9555e-02 | success = True | elapsed = 136.3s
+  [47/64] Start #47 | cost = 3.0498e-02 | success = True | elapsed = 138.6s
+  [48/64] Start #50 | cost = 3.1229e-02 | success = True | elapsed = 141.4s
+  [49/64] Start #49 | cost = 3.0243e-02 | success = True | elapsed = 145.2s
+  [50/64] Start #46 | cost = 2.9792e-02 | success = True | elapsed = 150.4s
+  [51/64] Start #52 | cost = 3.4004e-02 | success = True | elapsed = 152.0s
+  [52/64] Start #54 | cost = 3.8477e-02 | success = True | elapsed = 153.3s
+  [53/64] Start #53 | cost = 3.3083e-02 | success = True | elapsed = 154.9s
+  [54/64] Start #51 | cost = 3.1692e-02 | success = True | elapsed = 157.8s
+  [55/64] Start #57 | cost = 2.9904e-02 | success = True | elapsed = 160.3s
+  [56/64] Start #55 | cost = 2.9598e-02 | success = True | elapsed = 166.2s
+  [57/64] Start #60 | cost = 2.9530e-02 | success = True | elapsed = 168.1s
+  [58/64] Start #56 | cost = 2.9700e-02 | success = True | elapsed = 169.8s
+  [59/64] Start #61 | cost = 2.9536e-02 | success = True | elapsed = 175.0s
+  [60/64] Start #58 | cost = 2.9413e-02 | success = True | elapsed = 177.8s
+  [61/64] Start #64 | cost = 3.0606e-02 | success = True | elapsed = 179.3s
+  [62/64] Start #62 | cost = 3.1943e-02 | success = True | elapsed = 183.1s
+  [63/64] Start #63 | cost = 3.4993e-02 | success = True | elapsed = 187.6s
+  [64/64] Start #59 | cost = 3.2372e-02 | success = True | elapsed = 193.7s
+
+Model 2/4: model1_activegate_fuel
+Fitting 8 parameters from 64 Sobol starts using 8 parallel workers.
+  [1/64] Start #2 | cost = 8.1655e-02 | success = True | elapsed = 17.9s
+  [2/64] Start #4 | cost = 2.9329e-02 | success = True | elapsed = 19.3s
+  [3/64] Start #3 | cost = 2.9326e-02 | success = True | elapsed = 29.6s
+  [4/64] Start #7 | cost = 2.9162e-02 | success = True | elapsed = 31.1s
+  [5/64] Start #1 | cost = 2.6293e-02 | success = True | elapsed = 31.9s
+  [6/64] Start #5 | cost = 2.9091e-02 | success = True | elapsed = 34.8s
+  [7/64] Start #6 | cost = 2.7036e-02 | success = True | elapsed = 35.4s
+  [8/64] Start #8 | cost = 3.6467e-02 | success = True | elapsed = 41.6s
+  [9/64] Start #10 | cost = 2.7040e-02 | success = True | elapsed = 52.0s
+  [10/64] Start #9 | cost = 2.8524e-02 | success = True | elapsed = 54.5s
+  [11/64] Start #11 | cost = 2.7821e-02 | success = True | elapsed = 66.5s
+  [12/64] Start #13 | cost = 2.7980e-02 | success = True | elapsed = 66.6s
+  [13/64] Start #16 | cost = 2.6553e-02 | success = True | elapsed = 68.5s
+  [14/64] Start #14 | cost = 2.6614e-02 | success = True | elapsed = 68.7s
+  [15/64] Start #15 | cost = 2.7386e-02 | success = True | elapsed = 77.5s
+  [16/64] Start #12 | cost = 2.6971e-02 | success = True | elapsed = 80.4s
+  [17/64] Start #17 | cost = 2.8321e-02 | success = True | elapsed = 81.0s
+  [18/64] Start #19 | cost = 3.7698e-02 | success = True | elapsed = 96.5s
+  [19/64] Start #18 | cost = 2.6435e-02 | success = True | elapsed = 96.6s
+  [20/64] Start #25 | cost = 2.6248e-02 | success = True | elapsed = 105.1s
+  [21/64] Start #22 | cost = 2.7999e-02 | success = True | elapsed = 106.8s
+  [22/64] Start #20 | cost = 2.6065e-02 | success = True | elapsed = 108.8s
+  [23/64] Start #24 | cost = 2.6127e-02 | success = True | elapsed = 111.5s
+  [24/64] Start #23 | cost = 3.3787e-02 | success = True | elapsed = 115.9s
+  [25/64] Start #28 | cost = 3.8502e-02 | success = True | elapsed = 118.3s
+  [26/64] Start #21 | cost = 2.7411e-02 | success = True | elapsed = 129.7s
+  [27/64] Start #26 | cost = 2.7866e-02 | success = True | elapsed = 132.0s
+  [28/64] Start #29 | cost = 2.6942e-02 | success = True | elapsed = 137.0s
+  [29/64] Start #32 | cost = 2.6164e-02 | success = True | elapsed = 142.2s
+  [30/64] Start #27 | cost = 7.2564e-02 | success = True | elapsed = 145.5s
+  [31/64] Start #30 | cost = 2.6747e-02 | success = True | elapsed = 153.9s
+  [32/64] Start #31 | cost = 2.7492e-02 | success = True | elapsed = 157.4s
+  [33/64] Start #34 | cost = 3.5526e-02 | success = True | elapsed = 157.5s
+  [34/64] Start #38 | cost = 7.8291e-02 | success = True | elapsed = 161.0s
+  [35/64] Start #33 | cost = 2.7039e-02 | success = True | elapsed = 163.1s
+  [36/64] Start #36 | cost = 3.1853e-02 | success = True | elapsed = 166.0s
+  [37/64] Start #37 | cost = 2.6253e-02 | success = True | elapsed = 170.7s
+  [38/64] Start #35 | cost = 2.7927e-02 | success = True | elapsed = 171.5s
+  [39/64] Start #41 | cost = 3.6106e-02 | success = True | elapsed = 178.2s
+  [40/64] Start #44 | cost = 2.8635e-02 | success = True | elapsed = 196.2s
+  [41/64] Start #43 | cost = 2.7053e-02 | success = True | elapsed = 196.9s
+  [42/64] Start #39 | cost = 9.9054e-02 | success = True | elapsed = 199.7s
+  [43/64] Start #45 | cost = 2.7882e-02 | success = True | elapsed = 201.2s
+  [44/64] Start #42 | cost = 7.2093e-02 | success = True | elapsed = 202.1s
+  [45/64] Start #50 | cost = 4.0268e-01 | success = True | elapsed = 214.1s
+  [46/64] Start #46 | cost = 3.1345e-02 | success = True | elapsed = 219.2s
+  [47/64] Start #47 | cost = 2.6243e-02 | success = True | elapsed = 220.8s
+  [48/64] Start #48 | cost = 2.8115e-02 | success = True | elapsed = 221.4s
+  [49/64] Start #40 | cost = 2.9310e-02 | success = True | elapsed = 222.0s
+  [50/64] Start #51 | cost = 3.2275e-02 | success = True | elapsed = 231.1s
+  [51/64] Start #57 | cost = 2.8180e-02 | success = True | elapsed = 234.0s
+  [52/64] Start #52 | cost = 2.8447e-02 | success = True | elapsed = 242.1s
+  [53/64] Start #54 | cost = 2.6753e-02 | success = True | elapsed = 242.7s
+  [54/64] Start #55 | cost = 3.0406e-02 | success = True | elapsed = 243.3s
+  [55/64] Start #49 | cost = 2.6413e-02 | success = True | elapsed = 244.3s
+  [56/64] Start #56 | cost = 7.2673e-02 | success = True | elapsed = 250.6s
+  [57/64] Start #61 | cost = 2.7684e-02 | success = True | elapsed = 251.9s
+  [58/64] Start #60 | cost = 7.3357e-02 | success = True | elapsed = 256.1s
+  [59/64] Start #58 | cost = 2.7197e-02 | success = True | elapsed = 263.2s
+  [60/64] Start #59 | cost = 2.7152e-02 | success = True | elapsed = 265.7s
+  [61/64] Start #53 | cost = 2.8122e-02 | success = True | elapsed = 267.7s
+  [62/64] Start #64 | cost = 2.6989e-02 | success = True | elapsed = 268.8s
+  [63/64] Start #63 | cost = 2.6535e-02 | success = True | elapsed = 272.2s
+  [64/64] Start #62 | cost = 2.6854e-02 | success = True | elapsed = 276.7s
+
+Model 3/4: model2_inactivegate_fuel
+Fitting 9 parameters from 64 Sobol starts using 8 parallel workers.
+  [1/64] Start #2 | cost = 4.6202e-02 | success = True | elapsed = 17.9s
+  [2/64] Start #5 | cost = 2.7093e-02 | success = True | elapsed = 21.1s
+  [3/64] Start #6 | cost = 4.2432e-01 | success = True | elapsed = 21.6s
+  [4/64] Start #1 | cost = 6.8811e-02 | success = True | elapsed = 30.0s
+  [5/64] Start #9 | cost = 2.8264e-02 | success = True | elapsed = 39.9s
+  [6/64] Start #8 | cost = 6.6456e-02 | success = True | elapsed = 41.6s
+  [7/64] Start #7 | cost = 5.3024e-02 | success = True | elapsed = 52.8s
+  [8/64] Start #3 | cost = 2.0177e-01 | success = True | elapsed = 57.5s
+  [9/64] Start #13 | cost = 6.4000e-02 | success = True | elapsed = 60.1s
+  [10/64] Start #12 | cost = 2.2161e-01 | success = True | elapsed = 69.0s
+  [11/64] Start #4 | cost = 7.5977e-02 | success = True | elapsed = 71.4s
+  [12/64] Start #11 | cost = 3.1087e-02 | success = True | elapsed = 85.9s
+  [13/64] Start #14 | cost = 3.0266e-02 | success = True | elapsed = 86.7s
+  [14/64] Start #10 | cost = 2.6989e-02 | success = True | elapsed = 92.9s
+  [15/64] Start #15 | cost = 2.7161e-02 | success = True | elapsed = 93.5s
+  [16/64] Start #18 | cost = 7.5556e-02 | success = True | elapsed = 99.4s
+  [17/64] Start #16 | cost = 7.4483e-02 | success = True | elapsed = 105.8s
+  [18/64] Start #17 | cost = 1.5093e-01 | success = True | elapsed = 109.9s
+  [19/64] Start #22 | cost = 7.9178e-02 | success = True | elapsed = 118.6s
+  [20/64] Start #19 | cost = 2.7614e-01 | success = True | elapsed = 121.1s
+  [21/64] Start #25 | cost = 5.3208e-02 | success = True | elapsed = 124.6s
+  [22/64] Start #21 | cost = 2.8764e-02 | success = True | elapsed = 137.3s
+  [23/64] Start #23 | cost = 3.0761e-01 | success = True | elapsed = 138.6s
+  [24/64] Start #20 | cost = 2.7332e-02 | success = True | elapsed = 142.6s
+  [25/64] Start #24 | cost = 2.6940e-02 | success = True | elapsed = 143.3s
+  [26/64] Start #28 | cost = 3.1570e-02 | success = True | elapsed = 143.4s
+  [27/64] Start #26 | cost = 6.7445e-02 | success = True | elapsed = 155.4s
+  [28/64] Start #30 | cost = 6.0485e-02 | success = True | elapsed = 188.9s
+  [29/64] Start #34 | cost = 5.7397e-02 | success = True | elapsed = 191.6s
+  [30/64] Start #31 | cost = 2.6577e-02 | success = True | elapsed = 195.3s
+  [31/64] Start #35 | cost = 4.4694e-02 | success = True | elapsed = 200.9s
+  [32/64] Start #27 | cost = 1.2392e-01 | success = True | elapsed = 205.7s
+  [33/64] Start #29 | cost = 2.6903e-02 | success = True | elapsed = 206.9s
+  [34/64] Start #38 | cost = 8.1671e-02 | success = True | elapsed = 216.5s
+  [35/64] Start #32 | cost = 3.9033e-02 | success = True | elapsed = 216.6s
+  [36/64] Start #36 | cost = 6.5112e-02 | success = True | elapsed = 222.0s
+  [37/64] Start #37 | cost = 3.0332e-02 | success = True | elapsed = 228.9s
+  [38/64] Start #39 | cost = 4.4445e-02 | success = True | elapsed = 239.5s
+  [39/64] Start #33 | cost = 2.8902e-02 | success = True | elapsed = 241.8s
+  [40/64] Start #45 | cost = 5.6030e-02 | success = True | elapsed = 242.8s
+  [41/64] Start #41 | cost = 5.8514e-02 | success = True | elapsed = 245.0s
+  [42/64] Start #43 | cost = 2.8887e-02 | success = True | elapsed = 252.2s
+  [43/64] Start #48 | cost = 2.6650e-02 | success = True | elapsed = 266.9s
+  [44/64] Start #40 | cost = 2.9482e-02 | success = True | elapsed = 269.0s
+  [45/64] Start #44 | cost = 1.0240e-01 | success = True | elapsed = 271.1s
+  [46/64] Start #50 | cost = 1.8417e-01 | success = True | elapsed = 271.9s
+  [47/64] Start #46 | cost = 7.1469e-02 | success = True | elapsed = 272.9s
+  [48/64] Start #49 | cost = 2.6283e-02 | success = True | elapsed = 277.4s
+  [49/64] Start #42 | cost = 3.0525e-02 | success = True | elapsed = 283.5s
+  [50/64] Start #47 | cost = 3.0249e-02 | success = True | elapsed = 291.0s
+  [51/64] Start #55 | cost = 3.6853e-02 | success = True | elapsed = 302.3s
+  [52/64] Start #53 | cost = 5.5588e-02 | success = True | elapsed = 303.2s
+  [53/64] Start #57 | cost = 4.5669e-02 | success = True | elapsed = 303.4s
+  [54/64] Start #54 | cost = 4.6380e-02 | success = True | elapsed = 309.8s
+  [55/64] Start #52 | cost = 3.1331e-02 | success = True | elapsed = 315.7s
+  [56/64] Start #51 | cost = 4.8467e-01 | success = True | elapsed = 324.5s
+  [57/64] Start #58 | cost = 3.3998e-02 | success = True | elapsed = 327.3s
+  [58/64] Start #61 | cost = 2.8451e-02 | success = True | elapsed = 327.6s
+  [59/64] Start #60 | cost = 1.1629e-01 | success = True | elapsed = 330.6s
+  [60/64] Start #62 | cost = 7.3059e-02 | success = True | elapsed = 350.5s
+  [61/64] Start #59 | cost = 3.1574e-02 | success = True | elapsed = 353.2s
+  [62/64] Start #63 | cost = 5.8812e-02 | success = True | elapsed = 355.1s
+  [63/64] Start #56 | cost = 3.5358e-02 | success = True | elapsed = 360.4s
+  [64/64] Start #64 | cost = 4.3257e-02 | success = True | elapsed = 362.3s
+
+Model 4/4: model3_misfoldedgate_fuel
+Fitting 9 parameters from 64 Sobol starts using 8 parallel workers.
+  [1/64] Start #5 | cost = 3.1800e-02 | success = True | elapsed = 13.8s
+  [2/64] Start #2 | cost = 5.0553e-02 | success = True | elapsed = 13.9s
+  [3/64] Start #8 | cost = 2.6227e-02 | success = True | elapsed = 22.7s
+  [4/64] Start #1 | cost = 3.6612e-02 | success = True | elapsed = 23.2s
+  [5/64] Start #3 | cost = 8.0937e-02 | success = True | elapsed = 34.1s
+  [6/64] Start #9 | cost = 3.1396e-02 | success = True | elapsed = 34.4s
+  [7/64] Start #6 | cost = 8.4695e-02 | success = True | elapsed = 37.8s
+  [8/64] Start #4 | cost = 3.5746e-02 | success = True | elapsed = 37.9s
+  [9/64] Start #7 | cost = 5.8294e-02 | success = True | elapsed = 47.1s
+  [10/64] Start #16 | cost = 5.7771e-02 | success = True | elapsed = 48.6s
+  [11/64] Start #12 | cost = 4.4197e-02 | success = True | elapsed = 50.4s
+  [12/64] Start #10 | cost = 4.2007e-02 | success = True | elapsed = 54.9s
+  [13/64] Start #13 | cost = 3.4139e-02 | success = True | elapsed = 60.0s
+  [14/64] Start #15 | cost = 2.4787e-02 | success = True | elapsed = 73.9s
+  [15/64] Start #17 | cost = 3.2254e-02 | success = True | elapsed = 75.4s
+  [16/64] Start #18 | cost = 4.1271e-02 | success = True | elapsed = 76.9s
+  [17/64] Start #19 | cost = 1.0061e-01 | success = True | elapsed = 78.3s
+  [18/64] Start #11 | cost = 4.0139e-02 | success = True | elapsed = 93.7s
+  [19/64] Start #20 | cost = 3.6972e-02 | success = True | elapsed = 97.2s
+  [20/64] Start #21 | cost = 3.1876e-02 | success = True | elapsed = 100.2s
+  [21/64] Start #14 | cost = 6.3573e-02 | success = True | elapsed = 103.0s
+  [22/64] Start #24 | cost = 3.1025e-02 | success = True | elapsed = 114.3s
+  [23/64] Start #23 | cost = 2.4004e-01 | success = True | elapsed = 114.5s
+  [24/64] Start #25 | cost = 3.4688e-02 | success = True | elapsed = 119.9s
+  [25/64] Start #22 | cost = 7.4184e-02 | success = True | elapsed = 121.0s
+  [26/64] Start #26 | cost = 4.3960e-02 | success = True | elapsed = 126.4s
+  [27/64] Start #28 | cost = 2.7044e-02 | success = True | elapsed = 130.3s
+  [28/64] Start #31 | cost = 4.1060e-02 | success = True | elapsed = 142.1s
+  [29/64] Start #27 | cost = 9.3943e-02 | success = True | elapsed = 154.3s
+  [30/64] Start #34 | cost = 3.3320e-02 | success = True | elapsed = 157.8s
+  [31/64] Start #29 | cost = 3.8914e-02 | success = True | elapsed = 159.0s
+  [32/64] Start #32 | cost = 2.4709e-02 | success = True | elapsed = 164.9s
+  [33/64] Start #36 | cost = 5.4502e-02 | success = True | elapsed = 164.9s
+  [34/64] Start #30 | cost = 3.3169e-02 | success = True | elapsed = 167.3s
+  [35/64] Start #38 | cost = 7.4648e-02 | success = True | elapsed = 171.0s
+  [36/64] Start #33 | cost = 3.1045e-02 | success = True | elapsed = 182.6s
+  [37/64] Start #35 | cost = 5.1029e-02 | success = True | elapsed = 188.2s
+  [38/64] Start #37 | cost = 2.9707e-02 | success = True | elapsed = 196.3s
+  [39/64] Start #42 | cost = 7.3690e-02 | success = True | elapsed = 196.8s
+  [40/64] Start #41 | cost = 3.2030e-02 | success = True | elapsed = 200.0s
+  [41/64] Start #39 | cost = 4.5015e-02 | success = True | elapsed = 201.4s
+  [42/64] Start #44 | cost = 3.2104e-02 | success = True | elapsed = 205.2s
+  [43/64] Start #45 | cost = 4.3040e-02 | success = True | elapsed = 208.8s
+  [44/64] Start #43 | cost = 4.7107e-02 | success = True | elapsed = 214.1s
+  [45/64] Start #48 | cost = 2.5726e-02 | success = True | elapsed = 217.2s
+  [46/64] Start #49 | cost = 3.0414e-02 | success = True | elapsed = 222.7s
+  [47/64] Start #47 | cost = 3.3015e-02 | success = True | elapsed = 231.1s
+  [48/64] Start #50 | cost = 5.7242e-02 | success = True | elapsed = 234.0s
+  [49/64] Start #40 | cost = 3.7512e-02 | success = True | elapsed = 239.7s
+  [50/64] Start #54 | cost = 3.0654e-02 | success = True | elapsed = 249.3s
+  [51/64] Start #46 | cost = 3.5267e-02 | success = True | elapsed = 250.5s
+  [52/64] Start #55 | cost = 3.3239e-02 | success = True | elapsed = 257.8s
+  [53/64] Start #53 | cost = 2.6114e-02 | success = True | elapsed = 258.6s
+  [54/64] Start #57 | cost = 4.7913e-02 | success = True | elapsed = 262.4s
+  [55/64] Start #52 | cost = 2.7644e-02 | success = True | elapsed = 263.0s
+  [56/64] Start #56 | cost = 3.7332e-02 | success = True | elapsed = 273.0s
+  [57/64] Start #58 | cost = 2.9643e-02 | success = True | elapsed = 277.4s
+  [58/64] Start #61 | cost = 3.2801e-02 | success = True | elapsed = 290.3s
+  [59/64] Start #64 | cost = 3.3149e-02 | success = True | elapsed = 291.3s
+  [60/64] Start #60 | cost = 3.9207e-02 | success = True | elapsed = 291.9s
+  [61/64] Start #63 | cost = 3.4984e-02 | success = True | elapsed = 301.3s
+  [62/64] Start #59 | cost = 3.2699e-02 | success = True | elapsed = 302.6s
+  [63/64] Start #51 | cost = 4.3409e-02 | success = True | elapsed = 305.9s
+  [64/64] Start #62 | cost = 2.8161e-02 | success = True | elapsed = 320.5s
+C:\Users\namhn\anaconda3\envs\SBMLtoODEpyWorkflow\lib\site-packages\sbmltoodepy\modelclasses.py:208: Warning: Attempted to set a constant species
+  warnings.warn("Attempted to set a constant species", Warning)
+
+model0_transcriptional: global nRMSE=4.482918e-03
+  Calculating cost landscapes for model0_transcriptional...
+
+model1_activegate_fuel: global nRMSE=4.225995e-03
+  Calculating cost landscapes for model1_activegate_fuel...
+
+model2_inactivegate_fuel: global nRMSE=4.243601e-03
+  Calculating cost landscapes for model2_inactivegate_fuel...
+
+model3_misfoldedgate_fuel: global nRMSE=4.114608e-03
+  Calculating cost landscapes for model3_misfoldedgate_fuel...
+
+Model comparison:
+ rank                     model  global_normalized_rmse  optimizer_success
+    1 model3_misfoldedgate_fuel                0.004115               True
+    2    model1_activegate_fuel                0.004226               True
+    3  model2_inactivegate_fuel                0.004244               True
+    4    model0_transcriptional                0.004483               True
+
+Selected model: model3_misfoldedgate_fuel
+Results: C:\Users\namhn\GitHub Projects\SAMPLE-CRN\results\Problem2_FitFuelPerturbationData_200min
+Figures: C:\Users\namhn\GitHub Projects\SAMPLE-CRN\figures\Problem2_FitFuelPerturbationData_200min

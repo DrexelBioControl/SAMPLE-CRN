@@ -150,13 +150,34 @@ def run_script(project_dir, script_name, config_file, log_file, extra_args=None)
     environment = os.environ.copy()                                                                 #|
     environment["MPLBACKEND"] = "Agg"                                                               #|
     environment["PYTHONIOENCODING"] = "utf-8"                                                       #|
-    print(f"  Detailed progress: {log_file}", flush=True)                                           #|
+    environment["PYTHONUNBUFFERED"] = "1"                                                           #|
+    print(f"  Log file: {log_file}", flush=True)                                                    #|
     try:                                                                                            #|
         with log_file.open("w", encoding="utf-8") as log:                                           #|
-            subprocess.run(                                                                         #|
+            process = subprocess.Popen(                                                             #|
                 command, cwd=str(project_dir), env=environment,                                     #|
-                stdout=log, stderr=subprocess.STDOUT, check=True,                                   #|
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,                                   #|
+                text=True, encoding="utf-8", errors="replace", bufsize=1,                           #|
             )                                                                                       #|
+            try:                                                                                    #|
+                # Stream every line live to both the terminal and the log file.                     #|
+                assert process.stdout is not None                                                   #|
+                for line in process.stdout:                                                         #|
+                    log.write(line)                                                                 #|
+                    log.flush()                                                                     #|
+                    try:                                                                            #|
+                        sys.stdout.write(line)                                                      #|
+                    except UnicodeEncodeError:                                                      #|
+                        enc = sys.stdout.encoding or "ascii"                                        #|
+                        sys.stdout.write(line.encode(enc, errors="replace").decode(enc))            #|
+                    sys.stdout.flush()                                                              #|
+                return_code = process.wait()                                                        #|
+            except KeyboardInterrupt:                                                               #|
+                process.terminate()                                                                 #|
+                process.wait()                                                                      #|
+                raise                                                                               #|
+            if return_code != 0:                                                                    #|
+                raise subprocess.CalledProcessError(return_code, command)                           #|
     except (subprocess.CalledProcessError, OSError) as error:                                       #|
         raise RuntimeError(                                                                         #|
             f"{script_name} did not complete. See the log:\n{log_file}\n{error}"                    #|
@@ -244,6 +265,8 @@ def run_leave_one_out(project_dir, fit_config, condition_names, model_file, mode
         fold_config["figures_dir"] = str(figures_dir)                                                                                       #|
         fold_config["output_prefix"] = fold_prefix                                                                                          #|
         fold_config["save_model_selection"] = False                                                                                         #|
+        # Individual per-fold 1D cost scans are off by default during LOO; enable via save_loo_fold_cost_landscapes.                        #|
+        fold_config["save_cost_landscapes"] = bool(fit_config.get("save_loo_fold_cost_landscapes", False))                                  #|
         config_file.write_text(json.dumps(fold_config, indent=2) + "\n", encoding="utf-8")                                                  #|
                                                                                                                                             #|
         # Removes old fold tables so a missing new result cannot look successful.                                                           #|
@@ -253,7 +276,7 @@ def run_leave_one_out(project_dir, fit_config, condition_names, model_file, mode
                                                                                                                                             #|
         # Forces a fresh fit of this one model using only the remaining conditions.                                                         #|
         run_script(                                                                                                                         #|
-            project_dir, "Code1_MasterSBMLTimecourseFitting_WithHeldOutPredict.py",                                                         #|
+            project_dir, "Module1_SelectionAndValidation.py",                                                                               #|
             config_file, results_dir / f"{fold_prefix}fit.log",                                                                             #|
             extra_args=["--mode", "fit", "--model", str(model_file), "--model-name", model_name],                                           #|
         )                                                                                                                                   #|
@@ -304,6 +327,8 @@ def run_leave_one_out(project_dir, fit_config, condition_names, model_file, mode
     summary = {                                                                                                                             #|
         "model_name": model_name,                                                                                                           #|
         "model_file": str(model_file),                                                                                                      #|
+        "figures_dir": str(figures_dir),                                                                                                    #|
+        "output_prefix": base_prefix,                                                                                                       #|
         "validation_scope": "Selected-model LOO: the model identity is fixed before these folds; model selection is not cross-validated.",  #|
         "condition_pool": condition_names,                                                                                                  #|
         "number_of_folds": len(rows),                                                                                                       #|
@@ -311,5 +336,23 @@ def run_leave_one_out(project_dir, fit_config, condition_names, model_file, mode
     }                                                                                                                                       #|
     summary_json.write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")                                        #|
     print(f"Saved LOO results: {summary_csv}", flush=True)                                                                                  #|
+                                                                                                                                            #|
+    save_loo_grid = bool(fit_config.get("save_loo_grid_plot", True))                                                                        #|
+    save_loo_cost = bool(fit_config.get("save_loo_cost_overlay", True))                                                                     #|
+    if save_loo_grid or save_loo_cost:                                                                                                      #|
+        print("Generating cumulative LOO plots.", flush=True)                                                                               #|
+        run_script(                                                                                                                         #|
+            project_dir, "Module1_LOOCumulativePlots.py",                                                                                   #|
+            summary_json, results_dir / f"{base_prefix}{model_name}_loo_plots.log",                                                         #|
+        )                                                                                                                                   #|
+        cumulative_plots = {}                                                                                                               #|
+        if save_loo_grid:                                                                                                                   #|
+            cumulative_plots["loo_grid_figure"] = str(figures_dir / f"{base_prefix}{model_name}_loo_grid.png")                              #|
+        if save_loo_cost:                                                                                                                   #|
+            cumulative_plots["loo_cost_overlay_figure"] = str(                                                                              #|
+                figures_dir / f"{base_prefix}{model_name}_loo_cost_overlay.png"                                                             #|
+            )                                                                                                                               #|
+        summary["cumulative_plots"] = cumulative_plots                                                                                      #|
+        summary_json.write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8")                                    #|
     return summary_csv                                                                                                                      #|
 #--------------------------------------------------------------------------------------------------------------------------------------------

@@ -1,0 +1,12 @@
+{
+  "fitting_settings_source": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\configs\\Problem2_FitFuelPerturbationData.json",
+  "identification_mode": "fit",
+  "previous_selection_file": null,
+  "prediction_settings_source": null,
+  "loo_conditions": [],
+  "completed_steps": [
+    "model_identification"
+  ],
+  "status": "completed",
+  "selected_model_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem2_FitFuelPerturbationData_600min\\selected_model.json"
+}

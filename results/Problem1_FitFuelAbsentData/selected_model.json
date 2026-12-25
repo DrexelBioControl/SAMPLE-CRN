@@ -1,0 +1,30 @@
+{
+  "run_name": "Problem1_FitFuelAbsentData",
+  "selection_metric": "global_normalized_rmse",
+  "model_name": "model0_transcriptional",
+  "model_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\models\\model0_transcriptional.xml",
+  "archived_model_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData\\selected_model.xml",
+  "fit_conditions": [
+    "Condition1",
+    "Condition2",
+    "Condition3",
+    "Condition4",
+    "Condition5",
+    "Condition6"
+  ],
+  "all_conditions": [
+    "Condition1",
+    "Condition2",
+    "Condition3",
+    "Condition4",
+    "Condition5",
+    "Condition6"
+  ],
+  "fit_results_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData\\model0_transcriptional_fit.npz",
+  "fitted_parameters_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem1_FitFuelAbsentData\\model0_transcriptional_parameters.csv",
+  "global_normalized_rmse": 0.011393768929527776,
+  "held_out_normalized_rmse": null,
+  "observable_id": "ROL",
+  "species_aliases": {},
+  "model_time_units_per_minute": 60.0
+}

@@ -1,0 +1,132 @@
+RUN SUMMARY
+============================================================
+
+Run name       : fit_FuelPerturbation_models0_to_3
+Model          : model3_misfoldedgate_fuel
+SBML file      : C:\Users\namhn\GitHub Projects\SAMPLE-CRN\models\model3_misfoldedgate_fuel.xml
+Mode           : fit
+Fit conditions : ['Condition 1', 'Condition 2', 'Condition 3', 'Condition 4', 'Condition 5', 'Condition 6']
+Held-out conditions: []
+Fit parameters : ['k_txn', 'ksd', 'kfsd', 'krev', 'kf_rep', 'kRz', 'basal_frac', 'misfold_frac', 'kmG_F']
+N starts       : 64
+Workers        : 8
+Random seed    : 1
+Observable     : ROL
+Time conversion: 60.0 model units per minute
+
+CUTOFF SETTINGS
+------------------------------------------------------------
+Use transient cutoff   : True
+Cutoff fraction        : 0.98
+Cutoff hold points     : 20
+Cutoff drift tolerance : 0.03
+Min plateau fraction   : 0.85 (of 500.0 nM)
+Fallback cutoff (min)  : {'default': None, 'Condition 1': 300}
+Manual row_end_map     : None
+
+BEST-FIT PARAMETERS
+------------------------------------------------------------
+k_txn                = 6.15576385e-03
+ksd                  = 8.54886050e-05
+kfsd                 = 2.77164688e-06
+krev                 = 1.01785038e-05
+kf_rep               = 7.80696840e-06
+kRz                  = 5.62612810e-03
+basal_frac           = 8.48948504e-02
+misfold_frac         = 5.27258816e-02
+kmG_F                = 6.83577137e-04
+
+FIT STATISTICS
+------------------------------------------------------------
+Best cost (0.5 * SSE)  = 2.00301097e-02
+Global normalized RMSE = 3.62415482e-03
+Optimizer success      = True
+Optimizer message      = `xtol` termination condition is satisfied.
+
+RMSE PER DATASET
+------------------------------------------------------------
+Condition 1              | RMSE=2.22540094e+01 | nRMSE=1.10254367e-01
+Condition 2              | RMSE=5.71843413e+01 | nRMSE=1.17900095e-01
+Condition 3              | RMSE=1.94528215e+01 | nRMSE=4.08066961e-02
+Condition 4              | RMSE=2.39877875e+01 | nRMSE=4.93977024e-02
+Condition 5              | RMSE=3.55689632e+01 | nRMSE=7.36768789e-02
+Condition 6              | RMSE=3.11910755e+01 | nRMSE=6.68592522e-02
+
+HELD-OUT PREDICTION RMSE
+------------------------------------------------------------
+None
+
+BOUNDARY PROXIMITY
+------------------------------------------------------------
+k_txn           | value=6.15576385e-03 | scale=log10 | not within 5% of bound
+ksd             | value=8.54886050e-05 | scale=log10 | not within 5% of bound
+kfsd            | value=2.77164688e-06 | scale=log10 | not within 5% of bound
+krev            | value=1.01785038e-05 | scale=log10 | near upper bound
+kf_rep          | value=7.80696840e-06 | scale=log10 | not within 5% of bound
+kRz             | value=5.62612810e-03 | scale=log10 | near upper bound
+basal_frac      | value=8.48948504e-02 | scale=linear | not within 5% of bound
+misfold_frac    | value=5.27258816e-02 | scale=linear | not within 5% of bound
+kmG_F           | value=6.83577137e-04 | scale=log10 | not within 5% of bound
+
+DATASET WINDOWS
+------------------------------------------------------------
+Condition 1
+  Type            : fitted
+  t_start         : 0.00 min
+  t_end           : 299.77 min
+  n_fit           : 392
+  n_excluded      : 2115
+  Reached >=85%  : False (final = 371.1 nM / 74.2%)
+  Plateaued       : N/A (below 85% threshold)
+  Manual cutoff   : manual (300 min) -> applied t_end = 299.77 min
+
+Condition 2
+  Type            : fitted
+  t_start         : 0.00 min
+  t_end           : 797.92 min
+  n_fit           : 1042
+  n_excluded      : 1465
+  Reached >=85%  : True (final = 487.3 nM / 97.5%)
+  Plateaued       : True
+  Auto cutoff     : 797.92 min
+
+Condition 3
+  Type            : fitted
+  t_start         : 0.00 min
+  t_end           : 347.30 min
+  n_fit           : 454
+  n_excluded      : 2053
+  Reached >=85%  : True (final = 477.8 nM / 95.6%)
+  Plateaued       : True
+  Auto cutoff     : 347.30 min
+
+Condition 4
+  Type            : fitted
+  t_start         : 0.00 min
+  t_end           : 529.58 min
+  n_fit           : 692
+  n_excluded      : 1815
+  Reached >=85%  : True (final = 490.5 nM / 98.1%)
+  Plateaued       : True
+  Auto cutoff     : 529.58 min
+
+Condition 5
+  Type            : fitted
+  t_start         : 0.00 min
+  t_end           : 227.70 min
+  n_fit           : 298
+  n_excluded      : 2209
+  Reached >=85%  : True (final = 483.1 nM / 96.6%)
+  Plateaued       : True
+  Auto cutoff     : 227.70 min
+
+Condition 6
+  Type            : fitted
+  t_start         : 0.00 min
+  t_end           : 131.10 min
+  n_fit           : 172
+  n_excluded      : 2335
+  Reached >=85%  : True (final = 475.7 nM / 95.1%)
+  Plateaued       : True
+  Auto cutoff     : 131.10 min
+

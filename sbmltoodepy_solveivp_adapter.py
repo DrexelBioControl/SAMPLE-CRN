@@ -85,9 +85,9 @@ class SBMLtoODEpySolveIVPModel:                                               #|
     #-----------------------------------------------------------------------------------
     # This class generates, imports, and simulates one SBML model with solve_ivp.      #|
     #                                                                                  #|
-    # It supports the reaction-network features used by the current ctRSD              #|
-    # models: reaction-controlled species, global parameters, local reaction           #|
-    # parameters, compartments, and function definitions.                              #|
+    # It supports standard SBML reaction-network models with reaction-controlled       #|
+    # species, global parameters, local reaction parameters, compartments, and         #|
+    # function definitions.                                                            #|
     #                                                                                  #|
     # Models containing rate rules, events, or algebraic rules need separate           #|
     # validation before this adapter can safely use them.                              #|

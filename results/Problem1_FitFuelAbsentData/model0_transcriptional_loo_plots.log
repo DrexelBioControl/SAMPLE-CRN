@@ -1,0 +1,4 @@
+C:\Users\namhn\anaconda3\envs\SBMLtoODEpyWorkflow\lib\site-packages\sbmltoodepy\modelclasses.py:208: Warning: Attempted to set a constant species
+  warnings.warn("Attempted to set a constant species", Warning)
+Saved 6x6 LOO grid figure: C:\Users\namhn\GitHub Projects\SAMPLE-CRN\figures\Problem1_FitFuelAbsentData\model0_transcriptional_loo_grid.png
+Saved LOO cost overlay figure: C:\Users\namhn\GitHub Projects\SAMPLE-CRN\figures\Problem1_FitFuelAbsentData\model0_transcriptional_loo_cost_overlay.png

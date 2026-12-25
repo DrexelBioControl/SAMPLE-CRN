@@ -1,4 +1,4 @@
-# SBML SHA256: efd37854d6343e038c7bb70fe725e872ceddca9c036ae7ffec32a49acfeff995
+# SBML SHA256: d530b53c7471ccfa1e7d5e19fb060fc7be99829d736814f0800e21d7aa9a5546
 import sbmltoodepy.modelclasses
 from scipy.integrate import odeint
 import numpy as np
@@ -10,14 +10,13 @@ class Generated_selected_model(sbmltoodepy.modelclasses.Model):
 	def __init__(self):
 
 		self.p = {} #Dictionary of model parameters
-		self.p['k_txn'] = sbmltoodepy.modelclasses.Parameter(0.00962763757, 'k_txn', True, metadata = sbmltoodepy.modelclasses.SBMLMetadata(""))
-		self.p['ksd'] = sbmltoodepy.modelclasses.Parameter(9.97801643e-06, 'ksd', True, metadata = sbmltoodepy.modelclasses.SBMLMetadata(""))
-		self.p['kfsd'] = sbmltoodepy.modelclasses.Parameter(2.29972555e-06, 'kfsd', True, metadata = sbmltoodepy.modelclasses.SBMLMetadata(""))
-		self.p['krev'] = sbmltoodepy.modelclasses.Parameter(1.42705205e-06, 'krev', True, metadata = sbmltoodepy.modelclasses.SBMLMetadata(""))
-		self.p['kf_rep'] = sbmltoodepy.modelclasses.Parameter(4.77116458e-06, 'kf_rep', True, metadata = sbmltoodepy.modelclasses.SBMLMetadata(""))
-		self.p['kRz'] = sbmltoodepy.modelclasses.Parameter(0.0406799972, 'kRz', True, metadata = sbmltoodepy.modelclasses.SBMLMetadata(""))
-		self.p['klkg'] = sbmltoodepy.modelclasses.Parameter(6.98976431e-05, 'klkg', True, metadata = sbmltoodepy.modelclasses.SBMLMetadata(""))
-		self.p['basal_frac'] = sbmltoodepy.modelclasses.Parameter(0.0220510273, 'basal_frac', True, metadata = sbmltoodepy.modelclasses.SBMLMetadata(""))
+		self.p['k_txn'] = sbmltoodepy.modelclasses.Parameter(0.0170694514, 'k_txn', True, metadata = sbmltoodepy.modelclasses.SBMLMetadata(""))
+		self.p['ksd'] = sbmltoodepy.modelclasses.Parameter(2.28114343e-06, 'ksd', True, metadata = sbmltoodepy.modelclasses.SBMLMetadata(""))
+		self.p['kfsd'] = sbmltoodepy.modelclasses.Parameter(0.000999850482, 'kfsd', True, metadata = sbmltoodepy.modelclasses.SBMLMetadata(""))
+		self.p['krev'] = sbmltoodepy.modelclasses.Parameter(1.42705205e-07, 'krev', True, metadata = sbmltoodepy.modelclasses.SBMLMetadata(""))
+		self.p['kf_rep'] = sbmltoodepy.modelclasses.Parameter(4.77116215e-05, 'kf_rep', True, metadata = sbmltoodepy.modelclasses.SBMLMetadata(""))
+		self.p['kRz'] = sbmltoodepy.modelclasses.Parameter(0.000609266554, 'kRz', True, metadata = sbmltoodepy.modelclasses.SBMLMetadata(""))
+		self.p['basal_frac'] = sbmltoodepy.modelclasses.Parameter(0.0380703008, 'basal_frac', True, metadata = sbmltoodepy.modelclasses.SBMLMetadata(""))
 
 		self.c = {} #Dictionary of compartments
 		self.c['default'] = sbmltoodepy.modelclasses.Compartment(1.0, 3, True, metadata = sbmltoodepy.modelclasses.SBMLMetadata(""))
@@ -108,7 +107,7 @@ class d_RSDg_dt:
 			self.metadata = sbmltoodepy.modelclasses.SBMLMetadata("")
 
 	def __call__(self):
-		return (self.parent.p['kRz'].value * self.parent.s['uRSDg'].concentration - self.parent.p['ksd'].value * self.parent.s['RSDg'].concentration * self.parent.s['IN'].concentration) + self.parent.p['krev'].value * self.parent.s['I_RSDg'].concentration * self.parent.s['OUT'].concentration - self.parent.p['klkg'].value * self.parent.s['RSDg'].concentration * self.parent.s['F'].concentration
+		return (self.parent.p['kRz'].value * self.parent.s['uRSDg'].concentration - self.parent.p['ksd'].value * self.parent.s['RSDg'].concentration * self.parent.s['IN'].concentration) + self.parent.p['krev'].value * self.parent.s['I_RSDg'].concentration * self.parent.s['OUT'].concentration
 
 class d_IN_dt:
 
@@ -136,7 +135,7 @@ class d_OUT_dt:
 			self.metadata = sbmltoodepy.modelclasses.SBMLMetadata("")
 
 	def __call__(self):
-		return (self.parent.p['ksd'].value * self.parent.s['RSDg'].concentration * self.parent.s['IN'].concentration - self.parent.p['kf_rep'].value * self.parent.s['OUT'].concentration * self.parent.s['DRL'].concentration - self.parent.p['krev'].value * self.parent.s['I_RSDg'].concentration * self.parent.s['OUT'].concentration) + self.parent.p['klkg'].value * self.parent.s['RSDg'].concentration * self.parent.s['F'].concentration + self.parent.p['basal_frac'].value * self.parent.p['k_txn'].value * self.parent.s['RSD_temp'].concentration
+		return (self.parent.p['ksd'].value * self.parent.s['RSDg'].concentration * self.parent.s['IN'].concentration - self.parent.p['kf_rep'].value * self.parent.s['OUT'].concentration * self.parent.s['DRL'].concentration - self.parent.p['krev'].value * self.parent.s['I_RSDg'].concentration * self.parent.s['OUT'].concentration) + self.parent.p['basal_frac'].value * self.parent.p['k_txn'].value * self.parent.s['RSD_temp'].concentration
 
 class d_DRL_dt:
 
@@ -192,7 +191,7 @@ class d_F_dt:
 			self.metadata = sbmltoodepy.modelclasses.SBMLMetadata("")
 
 	def __call__(self):
-		return (self.parent.p['k_txn'].value * self.parent.s['F_temp'].concentration - self.parent.p['kfsd'].value * self.parent.s['I_RSDg'].concentration * self.parent.s['F'].concentration) + self.parent.p['ksd'].value * self.parent.s['F_RSDg'].concentration * self.parent.s['IN'].concentration - self.parent.p['klkg'].value * self.parent.s['RSDg'].concentration * self.parent.s['F'].concentration
+		return (self.parent.p['k_txn'].value * self.parent.s['F_temp'].concentration - self.parent.p['kfsd'].value * self.parent.s['I_RSDg'].concentration * self.parent.s['F'].concentration) + self.parent.p['ksd'].value * self.parent.s['F_RSDg'].concentration * self.parent.s['IN'].concentration
 
 class d_F_RSDg_dt:
 
@@ -206,5 +205,5 @@ class d_F_RSDg_dt:
 			self.metadata = sbmltoodepy.modelclasses.SBMLMetadata("")
 
 	def __call__(self):
-		return (self.parent.p['kfsd'].value * self.parent.s['I_RSDg'].concentration * self.parent.s['F'].concentration - self.parent.p['ksd'].value * self.parent.s['F_RSDg'].concentration * self.parent.s['IN'].concentration) + self.parent.p['klkg'].value * self.parent.s['RSDg'].concentration * self.parent.s['F'].concentration
+		return self.parent.p['kfsd'].value * self.parent.s['I_RSDg'].concentration * self.parent.s['F'].concentration - self.parent.p['ksd'].value * self.parent.s['F_RSDg'].concentration * self.parent.s['IN'].concentration
 

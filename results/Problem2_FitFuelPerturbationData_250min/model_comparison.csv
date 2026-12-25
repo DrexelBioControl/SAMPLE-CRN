@@ -1,0 +1,5 @@
+model,model_file,number_of_fitted_parameters,best_cost,global_normalized_rmse,held_out_normalized_rmse,optimizer_success,rank,selected
+model3_misfoldedgate_fuel,model3_misfoldedgate_fuel.xml,9,0.021888602439665696,0.0038295861757940584,,True,1,True
+model2_inactivegate_fuel,model2_inactivegate_fuel.xml,9,0.02508159607764636,0.004099401114706944,,True,2,False
+model1_activegate_fuel,model1_activegate_fuel.xml,8,0.026077869445207562,0.00418002504101622,,True,3,False
+model0_transcriptional,model0_transcriptional.xml,7,0.03329423633782699,0.00472310237436635,,True,4,False

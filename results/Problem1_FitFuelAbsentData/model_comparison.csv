@@ -1,0 +1,2 @@
+model,model_file,number_of_fitted_parameters,best_cost,global_normalized_rmse,held_out_normalized_rmse,optimizer_success,rank,selected
+model0_transcriptional,model0_transcriptional.xml,7,0.054004275694500566,0.011393768929527776,,True,1,True

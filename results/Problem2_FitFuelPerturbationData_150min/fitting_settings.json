@@ -1,0 +1,309 @@
+{
+  "run_name": "fit_FuelPerturbation_models0_to_3",
+  "models_dir": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\models",
+  "model_pattern": "model[0-3]_*.xml",
+  "excel_file": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\data\\ctrsd_FuelPerturbation.xls",
+  "excel_sheet": "All Data",
+  "condition_header_row": 0,
+  "data_start_row": 1,
+  "time_column_index": 0,
+  "data_signal_multiplier": 500.0,
+  "max_reporter_nm": 500.0,
+  "model_time_units_per_minute": 60.0,
+  "observable_id": "ROL",
+  "all_conditions": [
+    "Condition 1",
+    "Condition 2",
+    "Condition 3",
+    "Condition 4",
+    "Condition 5",
+    "Condition 6"
+  ],
+  "conditions": {
+    "Condition 1": {
+      "data_column": "Io",
+      "initial_values": {
+        "IN_temp": 0.0,
+        "RSD_temp": 25.0,
+        "F_temp": 0.0,
+        "DRL": 500.0
+      }
+    },
+    "Condition 2": {
+      "data_column": "1.25 nM I1",
+      "initial_values": {
+        "IN_temp": 1.25,
+        "RSD_temp": 25.0,
+        "F_temp": 0.0,
+        "DRL": 500.0
+      }
+    },
+    "Condition 3": {
+      "data_column": "2.5 nM I1",
+      "initial_values": {
+        "IN_temp": 2.5,
+        "RSD_temp": 25.0,
+        "F_temp": 0.0,
+        "DRL": 500.0
+      }
+    },
+    "Condition 4": {
+      "data_column": "25 nM F1",
+      "initial_values": {
+        "IN_temp": 0.0,
+        "RSD_temp": 25.0,
+        "F_temp": 25.0,
+        "DRL": 500.0
+      }
+    },
+    "Condition 5": {
+      "data_column": "1.25 nM I1, 25 nM F1",
+      "initial_values": {
+        "IN_temp": 1.25,
+        "RSD_temp": 25.0,
+        "F_temp": 25.0,
+        "DRL": 500.0
+      }
+    },
+    "Condition 6": {
+      "data_column": "2.5 nM I1, 25 nM F1",
+      "initial_values": {
+        "IN_temp": 2.5,
+        "RSD_temp": 25.0,
+        "F_temp": 25.0,
+        "DRL": 500.0
+      }
+    }
+  },
+  "fit_params": [],
+  "custom_param_bounds": {},
+  "model_fit_params": {
+    "model0_transcriptional": [
+      "k_txn",
+      "ksd",
+      "kfsd",
+      "krev",
+      "kf_rep",
+      "kRz",
+      "basal_frac"
+    ],
+    "model1_activegate_fuel": [
+      "k_txn",
+      "ksd",
+      "kfsd",
+      "krev",
+      "kf_rep",
+      "kRz",
+      "basal_frac",
+      "klkg"
+    ],
+    "model2_inactivegate_fuel": [
+      "k_txn",
+      "ksd",
+      "kfsd",
+      "krev",
+      "kf_rep",
+      "kRz",
+      "basal_frac",
+      "kfld",
+      "klk"
+    ],
+    "model3_misfoldedgate_fuel": [
+      "k_txn",
+      "ksd",
+      "kfsd",
+      "krev",
+      "kf_rep",
+      "kRz",
+      "basal_frac",
+      "misfold_frac",
+      "kmG_F"
+    ]
+  },
+  "model_param_bounds": {
+    "model0_transcriptional": {
+      "k_txn": [
+        0.00171,
+        0.171
+      ],
+      "ksd": [
+        2.28e-07,
+        0.000228
+      ],
+      "kfsd": [
+        1e-07,
+        0.001
+      ],
+      "krev": [
+        1.43e-09,
+        1.43e-05
+      ],
+      "kf_rep": [
+        4.47e-06,
+        0.000447
+      ],
+      "kRz": [
+        6.08e-05,
+        0.00608
+      ],
+      "basal_frac": [
+        0.0038,
+        0.38
+      ]
+    },
+    "model1_activegate_fuel": {
+      "k_txn": [
+        0.00171,
+        0.171
+      ],
+      "ksd": [
+        2.28e-07,
+        0.000228
+      ],
+      "kfsd": [
+        1e-07,
+        0.001
+      ],
+      "krev": [
+        1.43e-09,
+        1.43e-05
+      ],
+      "kf_rep": [
+        4.47e-06,
+        0.000447
+      ],
+      "kRz": [
+        6.08e-05,
+        0.00608
+      ],
+      "basal_frac": [
+        0.0038,
+        0.38
+      ],
+      "klkg": [
+        1.5e-10,
+        0.00015
+      ]
+    },
+    "model2_inactivegate_fuel": {
+      "k_txn": [
+        0.00171,
+        0.171
+      ],
+      "ksd": [
+        2.28e-07,
+        0.000228
+      ],
+      "kfsd": [
+        1e-07,
+        0.001
+      ],
+      "krev": [
+        1.43e-09,
+        1.43e-05
+      ],
+      "kf_rep": [
+        4.47e-06,
+        0.000447
+      ],
+      "kRz": [
+        6.08e-05,
+        0.00608
+      ],
+      "basal_frac": [
+        0.0038,
+        0.38
+      ],
+      "kfld": [
+        0.015,
+        15.0
+      ],
+      "klk": [
+        1.5e-07,
+        1.5
+      ]
+    },
+    "model3_misfoldedgate_fuel": {
+      "k_txn": [
+        0.00171,
+        0.171
+      ],
+      "ksd": [
+        2.28e-07,
+        0.000228
+      ],
+      "kfsd": [
+        1e-07,
+        0.001
+      ],
+      "krev": [
+        1.43e-09,
+        1.43e-05
+      ],
+      "kf_rep": [
+        4.47e-06,
+        0.000447
+      ],
+      "kRz": [
+        6.08e-05,
+        0.00608
+      ],
+      "basal_frac": [
+        0.0038,
+        0.38
+      ],
+      "misfold_frac": [
+        1e-10,
+        1.0
+      ],
+      "kmG_F": [
+        1e-06,
+        0.01
+      ]
+    }
+  },
+  "n_starts": 64,
+  "random_seed": 1,
+  "max_nfev": 400,
+  "optimizer_method": "trf",
+  "rtol": 1e-06,
+  "atol": 1e-06,
+  "row_end_map": null,
+  "cutoff_frac": 0.98,
+  "cutoff_hold_points": 20,
+  "cutoff_drift_tol": 0.03,
+  "cutoff_min_plateau_frac": 0.85,
+  "cutoff_fallback_time_min": {
+    "default": null,
+    "Condition 1": 155.6334
+  },
+  "use_transient_cutoff": true,
+  "results_dir": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\results\\Problem2_FitFuelPerturbationData",
+  "figures_dir": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\figures\\Problem2_FitFuelPerturbationData",
+  "output_prefix": "",
+  "save_cost_landscapes": true,
+  "cost_linear_scan_ranges": {
+    "basal_frac": [
+      0.0,
+      1.0
+    ],
+    "misfold_frac": [
+      0.0,
+      1.0
+    ]
+  },
+  "save_loo_fold_cost_landscapes": true,
+  "save_loo_grid_plot": true,
+  "save_loo_cost_overlay": true,
+  "selection_metric": "global_normalized_rmse",
+  "generated_models_dir": "C:\\Users\\namhn\\GitHub Projects\\SAMPLE-CRN\\generated_models",
+  "fit_conditions": [
+    "Condition 1",
+    "Condition 2",
+    "Condition 3",
+    "Condition 4",
+    "Condition 5",
+    "Condition 6"
+  ],
+  "save_model_selection": true
+}

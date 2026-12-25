@@ -1,0 +1,91 @@
+{
+  "run_name": "Problem1_FitFuelAbsentData",
+  "models_dir": "models",
+  "model_pattern": "model0_transcriptional.xml",
+  "excel_file": "data/ctrsd_FuelAbsent.xls",
+  "excel_sheet": "All Data",
+  "condition_header_row": 0,
+  "data_start_row": 1,
+  "time_column_index": 0,
+  "data_signal_multiplier": 500.0,
+  "max_reporter_nm": 500.0,
+  "model_time_units_per_minute": 60.0,
+  "observable_id": "ROL",
+  "all_conditions": [
+    "Condition1",
+    "Condition2",
+    "Condition3",
+    "Condition4",
+    "Condition5",
+    "Condition6"
+  ],
+  "conditions": {
+    "Condition1": {
+      "data_column": "10 G1, Io",
+      "initial_values": { "IN_temp": 0.0, "RSD_temp": 10.0, "F_temp": 0.0, "DRL": 500.0 }
+    },
+    "Condition2": {
+      "data_column": "25 G1, Io",
+      "initial_values": { "IN_temp": 0.0, "RSD_temp": 25.0, "F_temp": 0.0, "DRL": 500.0 }
+    },
+    "Condition3": {
+      "data_column": "50 G1, Io",
+      "initial_values": { "IN_temp": 0.0, "RSD_temp": 50.0, "F_temp": 0.0, "DRL": 500.0 }
+    },
+    "Condition4": {
+      "data_column": "10 G1, I{u1}",
+      "initial_values": { "IN_temp": 50.0, "RSD_temp": 10.0, "F_temp": 0.0, "DRL": 500.0 }
+    },
+    "Condition5": {
+      "data_column": "25 G1, I{u1}",
+      "initial_values": { "IN_temp": 50.0, "RSD_temp": 25.0, "F_temp": 0.0, "DRL": 500.0 }
+    },
+    "Condition6": {
+      "data_column": "50 G1, I{u1}",
+      "initial_values": { "IN_temp": 50.0, "RSD_temp": 50.0, "F_temp": 0.0, "DRL": 500.0 }
+    }
+  },
+  "fit_params": [
+    "k_txn",
+    "ksd",
+    "kfsd",
+    "krev",
+    "kf_rep",
+    "kRz",
+    "basal_frac"
+  ],
+  "custom_param_bounds": {
+    "k_txn": [0.001, 10],
+    "ksd": [1e-08, 1e-04],
+    "kfsd": [1e-07, 1e-03],
+    "krev": [1.42705205e-07, 1.42705205e-05],
+    "kf_rep": [4.77116458e-07, 4.77116458e-05],
+    "kRz": [1e-06, 0.1],
+    "basal_frac": [1e-10, 1.0]
+  },
+  "n_starts": 128,
+  "random_seed": 1,
+  "max_nfev": 400,
+  "optimizer_method": "trf",
+  "rtol": 1e-06,
+  "atol": 1e-06,
+  "row_end_map": null,
+  "cutoff_frac": 0.95,
+  "cutoff_hold_points": 20,
+  "cutoff_drift_tol": 0.03,
+  "cutoff_min_plateau_frac": 0.0,
+  "cutoff_fallback_time_min": null,
+  "use_transient_cutoff": true,
+  "results_dir": "results/Problem1_FitFuelAbsentData",
+  "figures_dir": "figures/Problem1_FitFuelAbsentData",
+  "output_prefix": "",
+  "save_cost_landscapes": true,
+  "cost_linear_scan_ranges": {
+    "basal_frac": [0.0, 1.0]
+  },
+  "save_loo_fold_cost_landscapes": true,
+  "save_loo_grid_plot": true,
+  "save_loo_cost_overlay": true,
+  "selection_metric": "global_normalized_rmse",
+  "generated_models_dir": "generated_models"
+}
