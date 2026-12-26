@@ -215,6 +215,7 @@ def estimate_cutoff_index(                                                      
     max_reporter = float(max_reporter)                                                   #|
     min_plateau_frac = float(min_plateau_frac)                                           #|
                                                                                          #|
+    # The plateau is judged on the final 10% of the measured trajectory.                 #|
     tail_start = int(0.9 * len(x))                                                       #|
     tail = x[tail_start:] if len(x[tail_start:]) >= 1 else x                             #|
     final_level = float(np.mean(tail)) if len(tail) > 0 else float("nan")                #|
@@ -224,75 +225,65 @@ def estimate_cutoff_index(                                                      
         else float("nan")                                                                #|
     )                                                                                    #|
                                                                                          #|
-    # Step 1: Minimum plateau threshold check.                                           #|
-    if min_plateau_frac > 0.0 and (                                                      #|
-        (not np.isfinite(final_level)) or final_level < min_plateau_frac * max_reporter  #|
-    ):                                                                                   #|
-        if fallback_time is not None:                                                    #|
-            idx = time_to_cutoff_index(t, fallback_time)                                 #|
-            source = f"manual ({float(fallback_time):g} min)"                            #|
-        else:                                                                            #|
-            idx = len(x)                                                                 #|
-            source = "end_of_data (no manual fallback set)"                              #|
-                                                                                         #|
-        return idx, {                                                                    #|
-            "final_level_nm": final_level,                                               #|
-            "final_pct": final_pct,                                                      #|
-            "reached_threshold": False,                                                  #|
-            "plateau_detected": None,                                                    #|
-            "cutoff_source": source,                                                     #|
-        }                                                                                #|
-                                                                                         #|
-    # Guard for very short trajectories or flat zero signals.                            #|
-    if len(x) < max(int(hold_points) + 2, 10) or len(tail) < 2:                          #|
-        return len(x), {                                                                 #|
-            "final_level_nm": final_level,                                               #|
-            "final_pct": final_pct,                                                      #|
-            "reached_threshold": True,                                                   #|
-            "plateau_detected": False,                                                   #|
-            "cutoff_source": "end_of_data (too few points)",                             #|
-        }                                                                                #|
-                                                                                         #|
-    # Step 2: Plateau drift check.                                                       #|
-    if (not np.isfinite(final_level)) or abs(final_level) < 1e-12:                       #|
-        return len(x), {                                                                 #|
-            "final_level_nm": final_level,                                               #|
-            "final_pct": final_pct,                                                      #|
-            "reached_threshold": True,                                                   #|
-            "plateau_detected": False,                                                   #|
-            "cutoff_source": "end_of_data (zero final level)",                           #|
-        }                                                                                #|
-                                                                                         #|
-    tail_drift = float((tail[-1] - tail[0]) / final_level)                               #|
-    if abs(tail_drift) > float(drift_tol):                                               #|
-        return len(x), {                                                                 #|
-            "final_level_nm": final_level,                                               #|
-            "final_pct": final_pct,                                                      #|
-            "reached_threshold": True,                                                   #|
-            "plateau_detected": False,                                                   #|
-            "cutoff_source": "end_of_data (above threshold, no plateau)",                #|
-        }                                                                                #|
-                                                                                         #|
-    # Step 3: Sustained threshold crossing.                                              #|
-    threshold = float(frac) * final_level                                                #|
-    hold_points = int(hold_points)                                                       #|
-    for i in range(len(x) - hold_points):                                                #|
-        if np.all(x[i:i + hold_points] >= threshold):                                    #|
-            return i, {                                                                  #|
-                "final_level_nm": final_level,                                           #|
-                "final_pct": final_pct,                                                  #|
-                "reached_threshold": True,                                               #|
-                "plateau_detected": True,                                                #|
-                "cutoff_source": "auto_plateau",                                         #|
-            }                                                                            #|
-                                                                                         #|
-    return len(x), {                                                                     #|
+    # The record every exit returns. The measured level is known already; the            #|
+    # three decisions below are filled in by whichever branch is taken, so the           #|
+    # rule itself reads as the decisions rather than as repeated bookkeeping.            #|
+    cutoff_info = {                                                                      #|
         "final_level_nm": final_level,                                                   #|
         "final_pct": final_pct,                                                          #|
         "reached_threshold": True,                                                       #|
         "plateau_detected": False,                                                       #|
-        "cutoff_source": "end_of_data (no sustained crossing)",                          #|
+        "cutoff_source": "",                                                             #|
     }                                                                                    #|
+                                                                                         #|
+    # Step 1: Minimum plateau threshold check.                                           #|
+    if min_plateau_frac > 0.0 and (                                                      #|
+        (not np.isfinite(final_level)) or final_level < min_plateau_frac * max_reporter  #|
+    ):                                                                                   #|
+        # The curve never reached the level at which a plateau is looked for,            #|
+        # so no plateau decision is made at all for this condition.                      #|
+        cutoff_info["reached_threshold"] = False                                         #|
+        cutoff_info["plateau_detected"] = None                                           #|
+        if fallback_time is not None:                                                    #|
+            # Cut where the configuration says to cut.                                   #|
+            cutoff_info["cutoff_source"] = f"manual ({float(fallback_time):g} min)"      #|
+            return time_to_cutoff_index(t, fallback_time), cutoff_info                   #|
+        # With no fallback set, keep the whole trajectory.                               #|
+        cutoff_info["cutoff_source"] = "end_of_data (no manual fallback set)"            #|
+        return len(x), cutoff_info                                                       #|
+                                                                                         #|
+    # Guard for very short trajectories or flat zero signals.                            #|
+    if len(x) < max(int(hold_points) + 2, 10) or len(tail) < 2:                          #|
+        # Too few points to hold a threshold over, so keep them all.                     #|
+        cutoff_info["cutoff_source"] = "end_of_data (too few points)"                    #|
+        return len(x), cutoff_info                                                       #|
+                                                                                         #|
+    # Step 2: Plateau drift check.                                                       #|
+    if (not np.isfinite(final_level)) or abs(final_level) < 1e-12:                       #|
+        # A zero final level gives no scale to measure drift against.                    #|
+        cutoff_info["cutoff_source"] = "end_of_data (zero final level)"                  #|
+        return len(x), cutoff_info                                                       #|
+                                                                                         #|
+    # Drift across the final 10%, as a fraction of the final level.                      #|
+    tail_drift = float((tail[-1] - tail[0]) / final_level)                               #|
+    if abs(tail_drift) > float(drift_tol):                                               #|
+        # Still rising or falling at the end, so there is no plateau to cut at.          #|
+        cutoff_info["cutoff_source"] = "end_of_data (above threshold, no plateau)"       #|
+        return len(x), cutoff_info                                                       #|
+                                                                                         #|
+    # Step 3: Sustained threshold crossing.                                              #|
+    threshold = float(frac) * final_level                                                #|
+    hold_points = int(hold_points)                                                       #|
+    # Cut at the first point from which the signal stays above the threshold.            #|
+    for i in range(len(x) - hold_points):                                                #|
+        if np.all(x[i:i + hold_points] >= threshold):                                    #|
+            cutoff_info["plateau_detected"] = True                                       #|
+            cutoff_info["cutoff_source"] = "auto_plateau"                                #|
+            return i, cutoff_info                                                        #|
+                                                                                         #|
+    # Plateaued at the end, but the threshold is never held for long enough.             #|
+    cutoff_info["cutoff_source"] = "end_of_data (no sustained crossing)"                 #|
+    return len(x), cutoff_info                                                           #|
 #------------------------------------------------------------------------------------------
 
 
