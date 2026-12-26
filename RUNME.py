@@ -221,7 +221,7 @@ def choose_mode():
 # ------------------------------------------------------------
 def choose_previous_identification(project_dir):
     """Checks the previous results folder before accepting it."""
-    print('Enter a saved selection JSON or its results folder. Older workflow run folders also work.')
+    print('Enter a saved selection JSON or its results folder.')
 
     while True:
         folder = input('Previous results folder: ').strip().strip('"').strip("'")

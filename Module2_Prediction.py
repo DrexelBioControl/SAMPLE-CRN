@@ -205,10 +205,10 @@ print(f"Metric definition     : {METRIC_FILE}")                                 
 #----------------------------------------------------------------------------------------------------------------------------
 # 1) LOAD SELECTED MODEL AND BEST-FIT PARAMETERS                                                                            #|
                                                                                                                             #|
-# The record Module 1 wrote when it picked a model.                                                                         #|
+# Locate the model-selection record produced by Part 1.                                                                     #|
 SELECTED_MODEL_FILE = resolve_path(config["selected_model_file"])                                                           #|
                                                                                                                             #|
-# Require that record, since everything below is read from it.                                                              #|
+# Require the model-selection record produced by Part 1.                                                                    #|
 if not SELECTED_MODEL_FILE.is_file():                                                                                       #|
     # Explain how to generate the missing selection record.                                                                 #|
     raise FileNotFoundError(                                                                                                #|
@@ -217,7 +217,7 @@ if not SELECTED_MODEL_FILE.is_file():                                           
         "Run Code1_MasterSBMLTimecourseFitting first."                                                                      #|
     )                                                                                                                       #|
                                                                                                                             #|
-# Read the record and check that it can be used.                                                                            #|
+# Load the selected mechanism and its fitted-parameter files.                                                               #|
 selected = read_selection_record(SELECTED_MODEL_FILE)                                                                       #|
                                                                                                                             #|
 # Get the selected mechanism name for reporting and plot labels.                                                            #|
@@ -226,11 +226,13 @@ MODEL_NAME = selected["model_name"]                                             
 # Find the SBML and the fitted results this record points at. The same lookup                                               #|
 # serves RUNME, so a record resolves to one file wherever it is read from.                                                  #|
 found = resolve_selection_files(SELECTED_MODEL_FILE, selected, BASE_DIR)                                                    #|
-# The archived SBML copy saved beside the record, when there is one.                                                        #|
+# Resolve the selected SBML model path.                                                                                     #|
+# Uses the saved SBML copy when available, so later model edits do not change this fit.                                     #|
 MODEL_FILE = found["model_file"]                                                                                            #|
-# The fitted parameters saved beside the record, when there are any.                                                        #|
+# Resolve the saved best-fit parameter path.                                                                                #|
 FIT_RESULTS_FILE = found["fit_file"]                                                                                        #|
-
+                                                                                                                            #|
+# Restore the best-fit parameters from Part 1.                                                                              #|
 saved_fit = np.load(FIT_RESULTS_FILE, allow_pickle=True)                                                                    #|
                                                                                                                             #|
 # Extract the fitted values stored in log10 space.                                                                          #|

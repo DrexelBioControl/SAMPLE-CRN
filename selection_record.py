@@ -16,7 +16,8 @@
 # has been copied or moved keeps its own files together while the absolute
 # paths written at fitting time no longer point anywhere. The recorded path is
 # used next. If neither exists the lookup stops with an error naming both: it
-# never falls through to a same-named file belonging to a different run.
+# never falls through to a same-named file belonging to a different run. Only
+# the parameter CSV may be missing, since the .npz holds the fitted values too.
 #
 # A load pointer, <prefix>loaded_model.json, is the exception. It deliberately
 # points at another run's files, so for it the recorded paths are used as they
@@ -114,7 +115,7 @@ def resolve_recorded_file(recorded_path, local_path, project_dir, description): 
                                                                                                     #|
     # Name both places that were tried, rather than reaching for another run's                      #|
     # file of the same name.                                                                        #|
-    raise FileNotFoundError(                                                                        #|
+    raise ValueError(                                                                               #|
         f"Cannot find the {description} for this selection.\n"                                      #|
         f"  beside the record : {local_path}\n"                                                     #|
         f"  recorded path     : {recorded}"                                                         #|
@@ -145,14 +146,18 @@ def resolve_selection_files(selection_file, selected, project_dir):             
     fit_file = resolve_recorded_file(                                                               #|
         recorded_fit, local_fit, project_dir, "saved fitted results")                               #|
                                                                                                     #|
-    # The parameter CSV is optional: a record written before it existed has none.                   #|
+    # The parameter CSV is optional: the .npz holds the fitted values too.                          #|
     parameters_file = None                                                                          #|
     recorded_parameters = selected.get("fitted_parameters_file")                                    #|
     if recorded_parameters:                                                                         #|
         local_parameters = (None if is_load_pointer                                                 #|
                             else results_dir / basename_of(recorded_parameters))                    #|
-        parameters_file = resolve_recorded_file(                                                    #|
-            recorded_parameters, local_parameters, project_dir, "saved fitted parameters")          #|
+        # Leave it as None when it is missing, instead of stopping the run.                         #|
+        try:                                                                                        #|
+            parameters_file = resolve_recorded_file(                                                #|
+                recorded_parameters, local_parameters, project_dir, "saved fitted parameters")      #|
+        except ValueError:                                                                          #|
+            parameters_file = None                                                                  #|
                                                                                                     #|
     # Hand back the three files this record points at.                                              #|
     return {                                                                                        #|
