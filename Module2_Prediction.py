@@ -41,6 +41,8 @@ import argparse                                                               #|
 import csv                                                                    #|
 # Read shared model defaults and explicit run-level overrides.                #|
 from Module2_configuration import load_model_interface                        #|
+# The shared model-selection record lookup, also used by RUNME.               #|
+from selection_record import read_selection_record, resolve_selection_files   #|
 import sys                                                                    #|
 # Read JSON workflow configuration files.                                     #|
 import json                                                                   #|
@@ -203,11 +205,11 @@ print(f"Metric definition     : {METRIC_FILE}")                                 
 #----------------------------------------------------------------------------------------------------------------------------
 # 1) LOAD SELECTED MODEL AND BEST-FIT PARAMETERS                                                                            #|
                                                                                                                             #|
-# Locate the model-selection record produced by Part 1.                                                                     #|
+# The record Module 1 wrote when it picked a model.                                                                         #|
 SELECTED_MODEL_FILE = resolve_path(config["selected_model_file"])                                                           #|
                                                                                                                             #|
-# Require the model-selection record produced by Part 1.                                                                    #|
-if not SELECTED_MODEL_FILE.exists():                                                                                        #|
+# Require that record, since everything below is read from it.                                                              #|
+if not SELECTED_MODEL_FILE.is_file():                                                                                       #|
     # Explain how to generate the missing selection record.                                                                 #|
     raise FileNotFoundError(                                                                                                #|
         "Part 1 selection record was not found:\n"                                                                          #|
@@ -215,64 +217,20 @@ if not SELECTED_MODEL_FILE.exists():                                            
         "Run Code1_MasterSBMLTimecourseFitting first."                                                                      #|
     )                                                                                                                       #|
                                                                                                                             #|
-# Load the selected mechanism and its fitted-parameter files.                                                               #|
-with open(SELECTED_MODEL_FILE, "r", encoding="utf-8") as f:                                                                 #|
-    # Convert the selection record into a Python dictionary.                                                                #|
-    selected = json.load(f)                                                                                                 #|
+# Read the record and check that it can be used.                                                                            #|
+selected = read_selection_record(SELECTED_MODEL_FILE)                                                                       #|
                                                                                                                             #|
 # Get the selected mechanism name for reporting and plot labels.                                                            #|
 MODEL_NAME = selected["model_name"]                                                                                         #|
-# Resolve the selected SBML model path.                                                                                     #|
-MODEL_FILE = resolve_path(selected["model_file"])                                                                           #|
-# Uses the saved SBML copy when available, so later model edits do not change this fit.                                     #|
-if selected.get("archived_model_file"):                                                                                     #|
-    archived_model = resolve_path(selected["archived_model_file"])                                                          #|
-    if archived_model.is_file():                                                                                            #|
-        MODEL_FILE = archived_model                                                                                         #|
-# Resolve the saved best-fit parameter path.                                                                                #|
-FIT_RESULTS_FILE = resolve_path(selected["fit_results_file"])                                                               #|
                                                                                                                             #|
-# Matches a copied results folder to its saved model and fitted parameters.                                                 #|
-if SELECTED_MODEL_FILE.name.endswith("selected_model.json"):                                                                #|
-    local_archive = SELECTED_MODEL_FILE.with_suffix(".xml")                                                                 #|
-    if local_archive.is_file():                                                                                             #|
-        MODEL_FILE = local_archive                                                                                          #|
-    local_fit = SELECTED_MODEL_FILE.parent / Path(selected["fit_results_file"]).name                                        #|
-    if local_fit.is_file():                                                                                                 #|
-        FIT_RESULTS_FILE = local_fit                                                                                        #|
-                                                                                                                            #|
-# A load pointer must keep using its chosen source files.                                                                   #|
-if selected.get("loaded_from") and (not MODEL_FILE.is_file() or not FIT_RESULTS_FILE.is_file()):                            #|
-    raise FileNotFoundError("A source file used by loaded_model.json is missing. Restore it or choose another saved fit.")  #|
-                                                                                                                            #|
-# Accepts the original project layout when a recorded path is unavailable.                                                  #|
-if not MODEL_FILE.exists():                                                                                                 #|
-    local_model = BASE_DIR / "models" / f"{MODEL_NAME}.xml"                                                                 #|
-    archived_model = BASE_DIR / "results" / "selected_model.xml"                                                            #|
-    if local_model.exists():                                                                                                #|
-        MODEL_FILE = local_model                                                                                            #|
-    elif archived_model.exists():                                                                                           #|
-        MODEL_FILE = archived_model                                                                                         #|
-    else:                                                                                                                   #|
-        raise FileNotFoundError(f"Selected SBML file was not found:\n{MODEL_FILE}")                                         #|
-                                                                                                                            #|
-# Use the local fitted results when the original folder is unavailable.                                                     #|
-if not FIT_RESULTS_FILE.exists():                                                                                           #|
-    if SELECTED_MODEL_FILE.name.endswith("selected_model.json") and SELECTED_MODEL_FILE.name != "selected_model.json":      #|
-        raise FileNotFoundError(f"The named selection's fitted results were not found:\n{FIT_RESULTS_FILE}")                #|
-    local_fit = BASE_DIR / "results" / f"{MODEL_NAME}_fit.npz"                                                              #|
-    # Also accepts results saved by the older folder layout.                                                                #|
-    if not local_fit.exists():                                                                                              #|
-        local_fit = BASE_DIR / "results" / MODEL_NAME / f"{MODEL_NAME}_results.npz"                                         #|
-    if local_fit.exists():                                                                                                  #|
-        FIT_RESULTS_FILE = local_fit                                                                                        #|
-    else:                                                                                                                   #|
-        raise FileNotFoundError(                                                                                            #|
-            f"Selected fit-results file was not found:\n{FIT_RESULTS_FILE}\n"                                               #|
-            f"Local fallback was also not found:\n{local_fit}"                                                              #|
-        )                                                                                                                   #|
-                                                                                                                            #|
-# Restore the best-fit parameters from Part 1.                                                                              #|
+# Find the SBML and the fitted results this record points at. The same lookup                                               #|
+# serves RUNME, so a record resolves to one file wherever it is read from.                                                  #|
+found = resolve_selection_files(SELECTED_MODEL_FILE, selected, BASE_DIR)                                                    #|
+# The archived SBML copy saved beside the record, when there is one.                                                        #|
+MODEL_FILE = found["model_file"]                                                                                            #|
+# The fitted parameters saved beside the record, when there are any.                                                        #|
+FIT_RESULTS_FILE = found["fit_file"]                                                                                        #|
+
 saved_fit = np.load(FIT_RESULTS_FILE, allow_pickle=True)                                                                    #|
                                                                                                                             #|
 # Extract the fitted values stored in log10 space.                                                                          #|

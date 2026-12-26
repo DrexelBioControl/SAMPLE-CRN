@@ -20,116 +20,51 @@ import os                                                                     #|
 from pathlib import Path                                                      #|
 import subprocess                                                             #|
 import sys                                                                    #|
+                                                                              #|
+# The shared model-selection record lookup, also used by Module 2.            #|
+from selection_record import read_selection_record, resolve_selection_files   #|
 #------------------------------------------------------------------------------
 
 
 #---------------------------------------------------------------------------------------------
 # 1) Finds the files from a previous model identification.                                   #|
                                                                                              #|
-# Finds a saved file relative to its results folder or the project folder.                   #|
-def find_saved_file(filename, results_dir, project_dir):                                     #|
-    if not isinstance(filename, str) or not filename.strip():                                #|
-        return None                                                                          #|
-    path = Path(filename).expanduser()                                                       #|
-    candidates = [path] if path.is_absolute() else [results_dir / path, project_dir / path]  #|
-    for candidate in candidates:                                                             #|
-        if candidate.is_file():                                                              #|
-            return candidate.resolve()                                                       #|
-    return None                                                                              #|
+# The lookup itself lives in selection_record.py, so that RUNME and Module 2                 #|
+# resolve the same record to the same files. This section only turns what the                #|
+# user typed into the record to read.                                                        #|
+                                                                                             #|
+# Reads a previous selection and locates its saved model and fitted parameters.              #|
+def read_previous_identification(project_dir, results_folder):                               #|
+    # Start every relative path from the project folder.                                     #|
+    project_dir = Path(project_dir).resolve()                                                #|
+    entered_path = Path(results_folder).expanduser()                                         #|
+    if not entered_path.is_absolute():                                                       #|
+        entered_path = project_dir / entered_path                                            #|
+    entered_path = entered_path.resolve()                                                    #|
+                                                                                             #|
+    # Accepts the selection JSON itself, or the results folder holding it.                   #|
+    if entered_path.is_file():                                                               #|
+        selection_file = entered_path                                                        #|
+    else:                                                                                    #|
+        selection_file = entered_path / "selected_model.json"                                #|
+    # Stop here rather than look elsewhere for a same-named record.                          #|
+    if not selection_file.is_file():                                                         #|
+        raise ValueError(f"Cannot find selected_model.json in the previous results: {entered_path}")#|
+                                                                                             #|
+    # Read the record and check that it can be used.                                         #|
+    selected = read_selection_record(selection_file)                                         #|
+    # Find the SBML, the fitted results and the parameter CSV it points at.                  #|
+    found = resolve_selection_files(selection_file, selected, project_dir)                   #|
+                                                                                             #|
+    # Hand back the record together with the three files it points at.                       #|
+    return {                                                                                 #|
+        "selection_file": selection_file.resolve(),                                          #|
+        "selected": selected,                                                                #|
+        "model_file": found["model_file"],                                                   #|
+        "fit_file": found["fit_file"],                                                       #|
+        "parameters_file": found["parameters_file"],                                         #|
+    }                                                                                        #|
 #---------------------------------------------------------------------------------------------
-
-
-#-------------------------------------------------------------------------------------------------------------------------------
-# Reads a previous selection and locates its saved model and fitted parameters.                                                #|
-def read_previous_identification(project_dir, results_folder):                                                                 #|
-    project_dir = Path(project_dir).resolve()                                                                                  #|
-    entered_path = Path(results_folder).expanduser()                                                                           #|
-    if not entered_path.is_absolute():                                                                                         #|
-        entered_path = project_dir / entered_path                                                                              #|
-    entered_path = entered_path.resolve()                                                                                      #|
-                                                                                                                               #|
-    # Accepts a results folder, a workflow run folder, or the selection JSON itself.                                           #|
-    if entered_path.is_file():                                                                                                 #|
-        candidates = [entered_path]                                                                                            #|
-    else:                                                                                                                      #|
-        candidates = [                                                                                                         #|
-            entered_path / "selected_model.json",                                                                              #|
-            entered_path / "identification" / "results" / "selected_model.json",                                               #|
-            entered_path / "results" / "selected_model.json",                                                                  #|
-        ]                                                                                                                      #|
-    selection_file = next((path for path in candidates if path.is_file()), None)                                               #|
-    if selection_file is None:                                                                                                 #|
-        raise ValueError(f"Cannot find selected_model.json in the previous results: {entered_path}")                           #|
-    try:                                                                                                                       #|
-        selected = json.loads(selection_file.read_text(encoding="utf-8-sig"))                                                  #|
-    except (OSError, ValueError) as error:                                                                                     #|
-        raise ValueError(f"Cannot read the previous model selection: {selection_file}") from error                             #|
-    if not isinstance(selected, dict):                                                                                         #|
-        raise ValueError(f"The previous model selection must contain a JSON object: {selection_file}")                         #|
-    for key in ("model_name", "model_file", "fit_results_file"):                                                               #|
-        if not isinstance(selected.get(key), str) or not selected[key].strip():                                                #|
-            raise ValueError(f"The previous model selection is missing {key}: {selection_file}")                               #|
-                                                                                                                               #|
-    # Keeps the original model name for its aliases and parameter settings.                                                    #|
-    model_name = selected["model_name"]                                                                                        #|
-    if (                                                                                                                       #|
-        model_name != model_name.strip() or model_name.endswith(".")                                                           #|
-        or ".." in model_name or any(character in model_name for character in '\\/:*?"<>|\x00')                                #|
-    ):                                                                                                                         #|
-        raise ValueError(f"The saved model_name is not a usable filename: {model_name!r}")                                     #|
-    results_dir = selection_file.parent                                                                                        #|
-                                                                                                                               #|
-    # Matches the archive to this selection, including an optional filename prefix.                                            #|
-    model_file = None                                                                                                          #|
-    if selection_file.name.endswith("selected_model.json"):                                                                    #|
-        archive = selection_file.with_suffix(".xml")                                                                           #|
-        if archive.is_file():                                                                                                  #|
-            model_file = archive                                                                                               #|
-    if model_file is None:                                                                                                     #|
-        model_file = find_saved_file(selected.get("archived_model_file"), results_dir, project_dir)                            #|
-    if model_file is None:                                                                                                     #|
-        model_file = find_saved_file(selected["model_file"], results_dir, project_dir)                                         #|
-    if model_file is None:                                                                                                     #|
-        raise ValueError(f"Cannot find the saved SBML model for {model_name!r}: {results_dir}")                                #|
-    # Tries the recorded filename here first, then the original folder layout.                                                 #|
-    prefixed_selection = selection_file.name.endswith("selected_model.json") and selection_file.name != "selected_model.json"  #|
-    fit_candidates = [results_dir / Path(selected["fit_results_file"]).name]                                                   #|
-    # A named selection must not fall back to an unrelated unprefixed fit.                                                     #|
-    if not prefixed_selection:                                                                                                 #|
-        fit_candidates.extend([                                                                                                #|
-            results_dir / f"{model_name}_fit.npz",                                                                             #|
-            results_dir / model_name / f"{model_name}_results.npz",                                                            #|
-        ])                                                                                                                     #|
-    fit_file = next((path for path in fit_candidates if path.is_file()), None)                                                 #|
-    if fit_file is None:                                                                                                       #|
-        fit_file = find_saved_file(selected["fit_results_file"], results_dir, project_dir)                                     #|
-    # A load pointer uses the exact source fit, even if another fit has the same name here.                                    #|
-    if selected.get("loaded_from"):                                                                                            #|
-        fit_file = find_saved_file(selected["fit_results_file"], results_dir, project_dir)                                     #|
-    if fit_file is None:                                                                                                       #|
-        raise ValueError(f"Cannot find the saved fitted results for {model_name!r}: {results_dir}")                            #|
-    parameter_candidates = []                                                                                                  #|
-    if selected.get("fitted_parameters_file"):                                                                                 #|
-        parameter_candidates.append(results_dir / Path(selected["fitted_parameters_file"]).name)                               #|
-    if not prefixed_selection:                                                                                                 #|
-        parameter_candidates.extend([                                                                                          #|
-            results_dir / f"{model_name}_parameters.csv",                                                                      #|
-            results_dir / model_name / "fitted_parameters.csv",                                                                #|
-        ])                                                                                                                     #|
-    parameters_file = next((path for path in parameter_candidates if path.is_file()), None)                                    #|
-    if parameters_file is None:                                                                                                #|
-        parameters_file = find_saved_file(selected.get("fitted_parameters_file"), results_dir, project_dir)                    #|
-    if selected.get("loaded_from"):                                                                                            #|
-        parameters_file = find_saved_file(selected.get("fitted_parameters_file"), results_dir, project_dir)                    #|
-                                                                                                                               #|
-    return {                                                                                                                   #|
-        "selection_file": selection_file.resolve(),                                                                            #|
-        "selected": selected,                                                                                                  #|
-        "model_file": model_file.resolve(),                                                                                    #|
-        "fit_file": fit_file.resolve(),                                                                                        #|
-        "parameters_file": parameters_file.resolve() if parameters_file else None,                                             #|
-    }                                                                                                                          #|
-#-------------------------------------------------------------------------------------------------------------------------------
 
 
 #----------------------------------------------------------------------------------------------------
