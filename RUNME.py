@@ -39,6 +39,7 @@ from workflow_steps import (
     run_script,
     run_leave_one_out,
     read_previous_identification,
+    choose_fit_config,
 )
 
 
@@ -190,65 +191,10 @@ def detect_inputs(project_dir, config, model_file=None):
 # ============================================================
 
 # ------------------------------------------------------------
-# Find all valid fitting JSON configs inside configs/, list
-# them with numbers, and let the user pick by number, filename
-# (with or without .json), or a custom relative/absolute path.
+# The first question, which fitting settings to use, is asked
+# by choose_fit_config in workflow_steps.py. Module 1 asks it
+# from there too, so both offer the same files.
 # ------------------------------------------------------------
-def choose_fit_config(project_dir):
-    """Lists fitting JSONs in configs/ and lets the user pick one or enter a path."""
-    configs_dir = Path(project_dir) / 'configs'
-    required = ('excel_file', 'models_dir', 'all_conditions', 'conditions')
-
-    # Scan configs/*.json for files that look like Module 1 fitting configs
-    fit_configs = []
-    for path in sorted(configs_dir.glob('*.json'), key=lambda p: p.name.lower()):
-        try:
-            settings = read_json(path)
-        except (OSError, ValueError):
-            continue
-        if isinstance(settings, dict) and all(key in settings for key in required):
-            fit_configs.append(path)
-
-    print('\nAvailable fitting settings in ' + str(configs_dir) + ':')
-    if fit_configs:
-        for index, path in enumerate(fit_configs, 1):
-            print('  {}. {}'.format(index, path.name))
-        prompt = 'Fitting settings filename, number, or path: '
-    else:
-        print('  (No fitting JSON files found directly in configs/)')
-        prompt = 'Fitting settings filename or path: '
-
-    while True:
-        answer = input(prompt).strip().strip('"').strip("'")
-
-        if not answer:
-            print('Please enter a fitting JSON filename, number, or path.')
-            continue
-
-        # Match against a menu number, full filename, or filename stem from the list
-        for index, path in enumerate(fit_configs, 1):
-            if answer.lower() in (str(index), path.name.lower(), path.stem.lower()):
-                return path
-
-        # Otherwise treat the input as a filename in configs/ or a custom path
-        filename = Path(answer).expanduser()
-        if not filename.suffix:
-            filename = filename.with_suffix('.json')
-        if filename.parent == Path('.'):
-            filename = Path('configs') / filename
-
-        fit_file = project_path(project_dir, filename)
-
-        # Read the JSON and confirm it is a fitting config (not a prediction config)
-        try:
-            settings = read_json(fit_file)
-            if not isinstance(settings, dict) or any(key not in settings for key in required):
-                raise ValueError('Choose a fitting JSON containing: ' + ', '.join(required))
-        except (OSError, ValueError) as error:
-            print('Cannot use that settings file: ' + str(error))
-            continue
-
-        return fit_file
 
 
 # ------------------------------------------------------------

@@ -142,50 +142,10 @@ CONFIG_FILE = None                                                              
 
 
 #----------------------------------------------------------------------------------------------------------------
-# Lists valid fitting JSONs in configs/ when --config is omitted and lets the user pick one.                    #|
-def choose_fit_config(base_dir):                                                                                #|
-    configs_dir = Path(base_dir) / "configs"                                                                    #|
-    required = ("excel_file", "models_dir", "all_conditions", "conditions")                                     #|
-    fit_configs = []                                                                                            #|
-    for path in sorted(configs_dir.glob("*.json"), key=lambda p: p.name.lower()):                               #|
-        try:                                                                                                    #|
-            with path.open("r", encoding="utf-8") as handle:                                                    #|
-                settings = json.load(handle)                                                                    #|
-        except (OSError, ValueError):                                                                           #|
-            continue                                                                                            #|
-        if isinstance(settings, dict) and all(key in settings for key in required):                             #|
-            fit_configs.append(path)                                                                            #|
-    print("\nAvailable fitting settings in " + str(configs_dir) + ":")                                          #|
-    if fit_configs:                                                                                             #|
-        for index, path in enumerate(fit_configs, 1):                                                           #|
-            print(f"  {index}. {path.name}")                                                                    #|
-        prompt = "Fitting settings filename, number, or path: "                                                 #|
-    else:                                                                                                       #|
-        print("  (No fitting JSON files found directly in configs/)")                                           #|
-        prompt = "Fitting settings filename or path: "                                                          #|
-    while True:                                                                                                 #|
-        answer = input(prompt).strip().strip('"').strip("'")                                                    #|
-        if not answer:                                                                                          #|
-            print("Please enter a fitting JSON filename, number, or path.")                                     #|
-            continue                                                                                            #|
-        for index, path in enumerate(fit_configs, 1):                                                           #|
-            if answer.lower() in (str(index), path.name.lower(), path.stem.lower()):                            #|
-                return path.resolve()                                                                           #|
-        filename = Path(answer).expanduser()                                                                    #|
-        if not filename.suffix:                                                                                 #|
-            filename = filename.with_suffix(".json")                                                            #|
-        if filename.parent == Path("."):                                                                        #|
-            filename = Path("configs") / filename                                                               #|
-        fit_file = (Path(base_dir) / filename).resolve()                                                        #|
-        try:                                                                                                    #|
-            with fit_file.open("r", encoding="utf-8") as handle:                                                #|
-                settings = json.load(handle)                                                                    #|
-            if not isinstance(settings, dict) or any(key not in settings for key in required):                  #|
-                raise ValueError("Choose a fitting JSON containing: " + ", ".join(required))                    #|
-        except (OSError, ValueError) as error:                                                                  #|
-            print("Cannot use that settings file: " + str(error))                                               #|
-            continue                                                                                            #|
-        return fit_file                                                                                         #|
+# The menu that lists the fitting JSONs in configs/ lives in workflow_steps.py,                                 #|
+# so that RUNME and this script offer the same files and accept the same                                        #|
+# answers. It is only needed when --config is omitted.                                                          #|
+from workflow_steps import choose_fit_config                                                                    #|
 #----------------------------------------------------------------------------------------------------------------
 
 
