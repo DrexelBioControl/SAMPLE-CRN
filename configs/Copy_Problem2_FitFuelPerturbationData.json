@@ -127,6 +127,8 @@
   "figures_dir": "figures/Problem2_FitFuelPerturbationData_250test",
   "output_prefix": "",
   "save_cost_landscapes": true,
+  "cost_scan_points": 50,
+  "cost_scan_half_width_log10": 3.0,
   "cost_linear_scan_ranges": {
     "basal_frac": [0.0, 1.0],
     "misfold_frac": [0.0, 1.0]
