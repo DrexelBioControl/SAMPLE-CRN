@@ -1,0 +1,3 @@
+# Python writes these temporary files each time it runs. Git can skip them.
+__pycache__/
+*.pyc
