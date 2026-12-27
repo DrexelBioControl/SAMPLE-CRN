@@ -214,7 +214,7 @@ if not SELECTED_MODEL_FILE.is_file():                                           
     raise FileNotFoundError(                                                                                                #|
         "Part 1 selection record was not found:\n"                                                                          #|
         f"{SELECTED_MODEL_FILE}\n\n"                                                                                        #|
-        "Run Code1_MasterSBMLTimecourseFitting first."                                                                      #|
+        "Run Module1_SelectionAndValidation.py first."                                                                      #|
     )                                                                                                                       #|
                                                                                                                             #|
 # Load the selected mechanism and its fitted-parameter files.                                                               #|

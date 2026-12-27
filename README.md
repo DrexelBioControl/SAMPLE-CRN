@@ -110,7 +110,7 @@ python .\RUNME.py --fit-config configs/Problem2_FitFuelPerturbationData.json --c
 | [`Module2_configuration.py`](Module2_configuration.py) | Reads and validates observable, control, initial species, fixed parameter, and optional input-control settings from the prediction JSON. |
 | `properties/` | General simulation engine: [`model_properties.py`](properties/model_properties.py) (sweep coordinator), [`time_course_simulation.py`](properties/time_course_simulation.py) (concentrations & rates), [`steady_state_simulation.py`](properties/steady_state_simulation.py) (steady states & output plateaus), [`PropertyTemplate.py`](properties/PropertyTemplate.py). |
 | `metrics/` | Pluggable metric formulas: [`amplification.py`](metrics/amplification.py), [`sensitivity.py`](metrics/sensitivity.py), [`MetricTemplate.py`](metrics/MetricTemplate.py). |
-| `configs/` | Self-contained JSON configs for each problem (older/experimental configs live in `configs/archive/`). |
+| `configs/` | Self-contained JSON configs for each problem. |
 | `models/` | Candidate SBML `.xml` models (and readable `.txt` summaries). |
 | `data/` | Experimental time-course Excel workbooks (`.xls` / `.xlsx`). |
 | `generated_models/` | Auto-generated Python ODE files cached by SBML SHA-256 hash. |
@@ -127,7 +127,7 @@ python .\RUNME.py --fit-config configs/Problem2_FitFuelPerturbationData.json --c
 
 ### How `RUNME.py` auto-discovers compatible JSON files
 
-`RUNME.py` does **not** rely on hardcoded filenames. When scanning top-level files in `configs/*.json` (ignoring subfolders like `configs/archive/`), it classifies each file by its keys:
+`RUNME.py` does **not** rely on hardcoded filenames. When scanning top-level files in `configs/*.json` (ignoring subfolders), it classifies each file by its keys:
 
 | Menu in `RUNME.py` | Required keys inside the JSON to be listed |
 |---|---|
