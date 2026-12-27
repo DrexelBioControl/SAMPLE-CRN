@@ -80,7 +80,6 @@ def load_excel_sheet(excel_file, sheet_name, config):                           
     raw_data = pd.read_excel(excel_file, sheet_name=sheet_name, header=None, engine=engine)  #|
                                                                                              #|
     condition_header_row = int(config.get("condition_header_row", 0))                        #|
-    measurement_header_row = int(config.get("measurement_header_row", 1))                    #|
     data_start_row = int(config.get("data_start_row", 2))                                    #|
     time_column_index = int(config.get("time_column_index", 0))                              #|
                                                                                              #|
@@ -103,14 +102,10 @@ def load_excel_sheet(excel_file, sheet_name, config):                           
                                                                                              #|
     return {                                                                                 #|
         "raw_data": raw_data,                                                                #|
-        "condition_header_row": condition_header_row,                                        #|
-        "measurement_header_row": measurement_header_row,                                    #|
         "data_start_row": data_start_row,                                                    #|
-        "time_column_index": time_column_index,                                              #|
         "condition_headers": condition_headers,                                              #|
         "time_full": time_full,                                                              #|
         "valid_time": valid_time,                                                            #|
-        "engine": engine,                                                                    #|
     }                                                                                        #|
 #----------------------------------------------------------------------------------------------
 
@@ -360,8 +355,6 @@ def build_dataset(condition_name, excel_data, config):                          
         "name": condition_name,                                                                #|
         "t_exp": t_all[:row_end],                                                              #|
         "x_exp": x_all[:row_end],                                                              #|
-        "t_full": t_all,                                                                       #|
-        "x_full": x_all,                                                                       #|
         "t_plateau": t_all[row_end:],                                                          #|
         "x_plateau": x_all[row_end:],                                                          #|
         "max_reporter_nm": max_reporter_nm,                                                    #|
@@ -451,13 +444,12 @@ def strip_namespace(tag):                                                     #|
                                                                               #|
 def inspect_sbml(model_file):                                                 #|
     # Purpose of function:                                                    #|
-    # Inspect an SBML file's species, global parameters, and reactions using  #|
+    # Inspect an SBML file's species and global parameters using              #|
     # ElementTree before generating executable Python ODE equations.          #|
     tree = ET.parse(model_file)                                               #|
                                                                               #|
     species_ids = []                                                          #|
     global_parameter_ids = []                                                 #|
-    reaction_ids = []                                                         #|
                                                                               #|
     for element in tree.getroot().iter():                                     #|
         element_type = strip_namespace(element.tag)                           #|
@@ -468,13 +460,10 @@ def inspect_sbml(model_file):                                                 #|
             species_ids.append(element_id)                                    #|
         elif element_type == "parameter":                                     #|
             global_parameter_ids.append(element_id)                           #|
-        elif element_type == "reaction":                                      #|
-            reaction_ids.append(element_id)                                   #|
                                                                               #|
     return {                                                                  #|
         "species_ids": species_ids,                                           #|
         "global_parameter_ids": global_parameter_ids,                         #|
-        "reaction_ids": reaction_ids,                                         #|
     }                                                                         #|
 #-------------------------------------------------------------------------------
 
@@ -529,7 +518,7 @@ def validate_and_load_model(model_file, model_name, config, datasets, generated_
                                                                                                    #|
     model.configured_species_aliases = species_aliases                                             #|
     model.configured_observable_id = observable_id                                                 #|
-    return model, inventory                                                                        #|
+    return model                                                                                   #|
 #----------------------------------------------------------------------------------------------------
 
 
@@ -717,18 +706,6 @@ def read_cost_scan_settings(config):                                          #|
         "linear_scan_ranges": linear_scan_ranges,                             #|
         "custom_log_scan_widths": custom_log_scan_widths,                     #|
     }                                                                         #|
-                                                                              #|
-                                                                              #|
-def read_linear_boundary_params(config):                                      #|
-    # Purpose of function:                                                    #|
-    # Return the list of parameters whose boundary proximity is measured on   #|
-    # a linear scale. Uses linear_boundary_params if set in the JSON config;  #|
-    # otherwise falls back to the keys of cost_linear_scan_ranges (or []).    #|
-    raw_params = config.get("linear_boundary_params")                         #|
-    if raw_params is not None:                                                #|
-        return [str(p) for p in raw_params]                                   #|
-    raw_linear = config.get("cost_linear_scan_ranges") or {}                  #|
-    return [str(p) for p in raw_linear]                                       #|
 #-------------------------------------------------------------------------------
 
 

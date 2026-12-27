@@ -4,8 +4,8 @@
 #
 # INPUT FILES
 #---------------------------
-# configs/fit_all_models.json       : fitting and validation settings
-# data/testdata2D.xlsx              : experimental data (chosen in the JSON)
+# configs/*.json                    : fitting and validation settings
+# data/*.xls(x)                     : experimental data (chosen in the JSON)
 # models/*.xml                     : candidate SBML models
 # results/<model>_fit.npz           : previous fit, when MODE = "load"
 #
@@ -107,9 +107,7 @@ from __future__ import annotations                                            #|
                                                                               #|
 import argparse                                                               #|
 import json                                                                   #|
-import math                                                                   #|
 import shutil                                                                 #|
-import sys                                                                    #|
 from pathlib import Path                                                      #|
 #------------------------------------------------------------------------------
 
@@ -380,19 +378,11 @@ if __name__ == "__main__":
     # 6) LOAD EXPERIMENTAL DATA (.xls and .xlsx auto-detected via Module1_helpers)                                     #|
     # We are assuming the data is stored in an excel workbook with one sheet containing all the conditions.            #|
     # The spreadsheet is read without assuming a standard single-row header.                                           #|
-    # First row lists condition names, second row lists measurement names,                                             #|
-    # Data starts from the third row.                                                                                  #|
+    # The JSON says which row lists the condition names (condition_header_row) and                                     #|
+    # which row the data starts from (data_start_row), counting the first row as 0.                                    #|
     # Time is assumed to be in the first column, and the rest of the columns contain measurements for each condition.  #|
                                                                                                                        #|
     excel_data = c1h.load_excel_sheet(EXCEL_FILE, EXCEL_SHEET, config)                                                 #|
-    raw_data = excel_data["raw_data"]                                                                                  #|
-    condition_header_row = excel_data["condition_header_row"]                                                          #|
-    measurement_header_row = excel_data["measurement_header_row"]                                                      #|
-    data_start_row = excel_data["data_start_row"]                                                                      #|
-    time_column_index = excel_data["time_column_index"]                                                                #|
-    condition_headers = excel_data["condition_headers"]                                                                #|
-    time_full = excel_data["time_full"]                                                                                #|
-    valid_time = excel_data["valid_time"]                                                                              #|
     #-------------------------------------------------------------------------------------------------------------------
 
 
@@ -778,7 +768,7 @@ if __name__ == "__main__":
                                                                                            #|
             # Validate and generate/repair the model's Python equations ONCE in            #|
             # the main process before submitting Sobol starts to worker processes.         #|
-            rr, inventory = c1h.validate_and_load_model(                                   #|
+            rr = c1h.validate_and_load_model(                                              #|
                 model_file=model_file,                                                     #|
                 model_name=args.model_name or model_file.stem,                             #|
                 config=config,                                                             #|
@@ -1115,9 +1105,8 @@ if __name__ == "__main__":
         model_lower_bounds = result["lower_bounds"]                                                            #|
         model_upper_bounds = result["upper_bounds"]                                                            #|
                                                                                                                #|
-        # Parameters checked on a linear scale (configured via linear_boundary_params                          #|
-        # or, by default, the keys of cost_linear_scan_ranges in the JSON config).                             #|
-        LINEAR_BOUNDARY_PARAMS = c1h.read_linear_boundary_params(config)                                       #|
+        # Parameters listed in cost_linear_scan_ranges are checked on a linear scale.                          #|
+        LINEAR_BOUNDARY_PARAMS = [str(p) for p in config.get("cost_linear_scan_ranges") or {}]                 #|
         BOUNDARY_TOL = 0.05                                                                                    #|
                                                                                                                #|
         for i, p in enumerate(model_fit_params):                                                               #|

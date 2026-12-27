@@ -198,7 +198,7 @@ When `use_transient_cutoff` is `true`, [`estimate_cutoff_index`](Module1_helpers
 - **Diagnostics**:
   - `<model>_sobolsamples.png`: Starting guesses, best fit, and bounds (saved in fit mode).
   - `<model>_cost_landscapes.png`: 1D $\Delta\text{SSE}$ slices around the best fit when `"save_cost_landscapes": true` (log10 scan by default; list fractional parameters like `basal_frac` or `misfold_frac` under `cost_linear_scan_ranges` for linear `[0, 1]` scans).
-  - Boundary proximity checks (within 5% of bound range on log10 or linear scale via `linear_boundary_params` / `cost_linear_scan_ranges`) are recorded in `<model>_summary.txt` and CSV tables.
+  - Boundary proximity checks (within 5% of bound range on log10 scale, or linear scale for parameters in `cost_linear_scan_ranges`) are recorded in `<model>_summary.txt` and CSV tables.
 
 #### 5. Automated LOO validation
 Choosing **yes** to LOO in `RUNME.py` calls [`workflow_steps.run_leave_one_out`](workflow_steps.py):

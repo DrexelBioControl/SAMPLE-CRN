@@ -273,7 +273,7 @@ for parameter_name, value in base_params.items():                               
 # 2) SELECT THE MODEL-SPECIFIC SIMULATION INTERFACE                                                             #|
                                                                                                                 #|
 # Read observable, control, initial species, and input settings directly from the run JSON.                     #|
-MODEL_INTERFACE = load_model_interface(config, MODEL_NAME, BASE_DIR)                                            #|
+MODEL_INTERFACE = load_model_interface(config)                                                                  #|
                                                                                                                 #|
 # Require an analysis control for Code 2.                                                                       #|
 CONTROL_TARGET = MODEL_INTERFACE.get("analysis_control")                                                        #|
@@ -307,7 +307,7 @@ OBSERVABLE_ID = str(MODEL_INTERFACE["observable_id"])                           
 # This is a display label; no concentration-unit conversion is performed.                                       #|
 OBSERVABLE_UNITS = str(MODEL_INTERFACE.get("observable_units", "model concentration units"))                    #|
                                                                                                                 #|
-# Use shared initial concentrations, with explicit run overrides already applied.                               #|
+# Use the initial concentrations set in the run JSON.                                                           #|
 FIXED_INITIAL_SPECIES = {                                                                                       #|
     str(species_id): float(value)                                                                               #|
     for species_id, value in MODEL_INTERFACE.get(                                                               #|
@@ -771,12 +771,9 @@ if not isinstance(OUTPUT_PREFIX, str) or any(                                   
     ord(character) < 32 or character in '<>:"/\\|?*' for character in OUTPUT_PREFIX                                                  #|
 ):                                                                                                                                   #|
     raise ValueError("output_prefix must be a filename prefix, for example experiment_A_.")                                          #|
+# Names the figure after the model and the metric.                                                                                   #|
 OUTPUT_NAME = f"{OUTPUT_PREFIX}{MODEL_NAME}_{METRIC_FILE.stem}"                                                                      #|
-# An explicitly supplied image filename still takes precedence.                                                                      #|
-if config.get("output_file"):                                                                                                        #|
-    OUTPUT_FILE = resolve_path(config["output_file"])                                                                                #|
-else:                                                                                                                                #|
-    OUTPUT_FILE = FIGURES_DIR / f"{OUTPUT_NAME}.png"                                                                                 #|
+OUTPUT_FILE = FIGURES_DIR / f"{OUTPUT_NAME}.png"                                                                                     #|
 OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)                                                                                #|
 RESULTS_DIR.mkdir(parents=True, exist_ok=True)                                                                                       #|
 fig.savefig(OUTPUT_FILE, dpi=400, bbox_inches="tight")                                                                               #|

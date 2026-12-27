@@ -17,7 +17,7 @@
 
 
 #-------------------------------------------------------------------------------------------------
-def load_model_interface(config, model_name=None, base_dir=None):                                #|
+def load_model_interface(config):                                                                #|
     """Read model interface settings directly from the prediction JSON configuration."""          #|
     # 1) Reject the retired external model_interfaces_file indirection with a clear message.     #|
     if "model_interfaces_file" in config or "model_interfaces" in config:                        #|
@@ -28,17 +28,14 @@ def load_model_interface(config, model_name=None, base_dir=None):               
                                                                                                  #|
     # 2) Read initial species concentrations and fixed parameter overrides.                      #|
     initial_values = config.get("initial_species", {})                                           #|
-    initial_overrides = config.get("initial_species_overrides", {})                              #|
     fixed_values = config.get("fixed_parameters", {})                                            #|
     for name, values in [                                                                        #|
         ("initial_species", initial_values),                                                     #|
-        ("initial_species_overrides", initial_overrides),                                        #|
         ("fixed_parameters", fixed_values),                                                      #|
     ]:                                                                                           #|
         if not isinstance(values, dict):                                                         #|
             raise ValueError(f"{name} must be a JSON object.")                                   #|
     initial_values = dict(initial_values)                                                        #|
-    initial_values.update(initial_overrides)                                                     #|
     fixed_values = dict(fixed_values)                                                            #|
                                                                                                  #|
     # 3) Read what to observe, what to vary, and any optional ON/OFF input control.              #|

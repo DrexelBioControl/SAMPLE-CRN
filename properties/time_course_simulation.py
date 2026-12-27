@@ -20,7 +20,7 @@ import numpy as np                                                            #|
 
 
 #-------------------------------------------------------------------------------------------------------------------------
-def read_time_values(config, required=False):                                                                            #|
+def read_time_values(config):                                                                                            #|
     """Explicit times take precedence over a regular time_end_min/time_points grid."""                                   #|
     if "time_values_min" in config:                                                                                      #|
         times = np.asarray(config["time_values_min"], dtype=float)                                                       #|
@@ -30,8 +30,6 @@ def read_time_values(config, required=False):                                   
         if not np.isfinite(end) or end <= 0 or isinstance(count, bool) or int(count) != count or count < 2:              #|
             raise ValueError("time_end_min must be positive and time_points must be an integer >= 2.")                   #|
         times = np.linspace(0.0, end, int(count))                                                                        #|
-    elif required:                                                                                                       #|
-        raise ValueError("Concentrations/rates require time_values_min or time_end_min and time_points.")                #|
     else:                                                                                                                #|
         return np.array([], dtype=float)                                                                                 #|
     if (times.ndim != 1 or times.size == 0 or not np.all(np.isfinite(times))                                             #|

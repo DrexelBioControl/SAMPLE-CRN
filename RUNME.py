@@ -102,13 +102,13 @@ def ask_yes_no(question, default=False):
 # pick one by number, full filename, filename without extension,
 # or by pressing Enter to accept the default.
 # ------------------------------------------------------------
-def choose_file(question, files, default=None):
+def choose_file(question, files):
     """Accepts a listed filename, its name without the extension, or its number."""
     if not files:
         raise ValueError('No suitable files were found for: ' + question)
 
-    # Fall back to the first file if the preferred default is not in the list
-    default = default if default in files else files[0]
+    # Pressing Enter picks the first file in the list
+    default = files[0]
 
     # Print each available option with a 1-based menu number
     for index, path in enumerate(files, 1):
@@ -356,11 +356,6 @@ def prepare_prediction_config(project_dir, config, selected_file, fit_settings):
     for key in ('results_dir', 'figures_dir', 'generated_models_dir', 'output_prefix'):
         settings[key] = fit_settings[key]
 
-    # If a custom figure filename was set, place it inside figures_dir
-    if settings.get('output_file'):
-        filename = Path(settings['output_file']).name
-        settings['output_file'] = str(Path(settings['figures_dir']) / filename)
-
     return settings
 
 
@@ -488,11 +483,9 @@ def execute_workflow(
                 selected_file,
                 fit_settings,
             )
-            if prediction_settings.get('output_file'):
-                prediction_stem = Path(prediction_settings['output_file']).stem
-            else:
-                metric_name = Path(prediction_settings['metric']['definition_file']).stem
-                prediction_stem = prefix + selected['model_name'] + '_' + metric_name
+            # Name the prediction files after the model and the metric
+            metric_name = Path(prediction_settings['metric']['definition_file']).stem
+            prediction_stem = prefix + selected['model_name'] + '_' + metric_name
 
             prediction_snapshot = results_dir / (prediction_stem + '.pending_settings.json')
 

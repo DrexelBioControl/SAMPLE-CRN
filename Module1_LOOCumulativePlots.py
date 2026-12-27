@@ -220,7 +220,7 @@ def load_loo_context(summary_path, base_dir=BASE_DIR):                          
         first_cfg.get("generated_models_dir", "generated_models"),                         #|
         base_dir,                                                                          #|
     )                                                                                      #|
-    rr, _ = c1h.validate_and_load_model(                                                   #|
+    rr = c1h.validate_and_load_model(                                                      #|
         model_file=model_file,                                                             #|
         model_name=model_name,                                                             #|
         config=first_cfg,                                                                  #|
@@ -278,8 +278,6 @@ def load_loo_context(summary_path, base_dir=BASE_DIR):                          
         })                                                                                                #|
                                                                                                           #|
     return {                                                                                              #|
-        "summary": summary,                                                                               #|
-        "summary_path": summary_path,                                                                     #|
         "first_cfg": first_cfg,                                                                           #|
         "model_name": model_name,                                                                         #|
         "model_file": model_file,                                                                         #|
@@ -320,7 +318,6 @@ def plot_loo_grid(context, title_override=None):                                
     all_datasets = context["all_datasets"]                                                 #|
     rr = context["rr"]                                                                     #|
     fixed_parameters = context["fixed_parameters"]                                         #|
-    first_cfg = context["first_cfg"]                                                       #|
     model_name = context["model_name"]                                                     #|
     output_prefix = context["output_prefix"]                                               #|
     figures_dir = context["figures_dir"]                                                   #|
@@ -339,11 +336,8 @@ def plot_loo_grid(context, title_override=None):                                
         constrained_layout=True,                                                           #|
     )                                                                                      #|
                                                                                            #|
-    grid_title = (                                                                         #|
-        title_override                                                                     #|
-        or first_cfg.get("loo_grid_title")                                                 #|
-        or f"LOO Validation: {model_name}"                                                 #|
-    )                                                                                      #|
+    # Uses the --title-grid title when one is given.                                       #|
+    grid_title = title_override or f"LOO Validation: {model_name}"                         #|
     fig.suptitle(grid_title, fontsize=10, fontweight="bold")                               #|
                                                                                            #|
     legend_handles = [                                                                     #|
@@ -431,22 +425,16 @@ def plot_loo_grid(context, title_override=None):                                
 
 
     #----------------------------------------------------------------------------------------
-    # Y-axis limits and ticks (uses explicit overrides, 500 nM default, or auto scaling).  #|
+    # Y-axis limits and ticks (uses the 500 nM default or auto scaling).                   #|
     max_rep = context["max_reporter_nm"]                                                   #|
-    custom_ylim = first_cfg.get("loo_grid_ylim")                                           #|
-    custom_yticks = first_cfg.get("loo_grid_yticks")                                       #|
-    if custom_ylim is not None:                                                            #|
-        ylim = (float(custom_ylim[0]), float(custom_ylim[1]))                              #|
-    elif abs(max_rep - 500.0) < 1e-6 and observed_y_max <= 510.0:                          #|
+    if abs(max_rep - 500.0) < 1e-6 and observed_y_max <= 510.0:                            #|
         ylim = (0.0, 510.0)                                                                #|
     else:                                                                                  #|
         ylim = (0.0, max(observed_y_max, max_rep) * 1.05)                                  #|
                                                                                            #|
     for ax in axes.flat:                                                                   #|
         ax.set_ylim(*ylim)                                                                 #|
-        if custom_yticks is not None:                                                      #|
-            ax.set_yticks([float(v) for v in custom_yticks])                               #|
-        elif ylim == (0.0, 510.0):                                                         #|
+        if ylim == (0.0, 510.0):                                                           #|
             ax.set_yticks([0, 100, 300, 500])                                              #|
         else:                                                                              #|
             ax.yaxis.set_major_locator(MaxNLocator(nbins=4))                               #|
@@ -466,9 +454,8 @@ def plot_loo_grid(context, title_override=None):                                
         else:                                                                              #|
             ax.xaxis.set_major_locator(MaxNLocator(nbins=4))                               #|
                                                                                            #|
-    observable_label = str(first_cfg.get("observable_label", "Reacted reporter (nM)"))     #|
     fig.supxlabel("Time (min)", fontsize=8, fontweight="bold")                             #|
-    fig.supylabel(observable_label, fontsize=8, fontweight="bold")                         #|
+    fig.supylabel("Reacted reporter (nM)", fontsize=8, fontweight="bold")                  #|
                                                                                            #|
     out_path = figures_dir / f"{output_prefix}{model_name}_loo_grid.png"                   #|
     fig.savefig(out_path, dpi=300, bbox_inches="tight", pad_inches=0.05)                   #|
@@ -506,16 +493,11 @@ def plot_loo_cost_overlay(                                                      
     param_bounds = context["param_bounds"]                                                    #|
     available_fit_params = list(context["fit_params"])                                        #|
                                                                                               #|
-    # Determine which fitted parameters to include and exclude from the scan.                 #|
-    scan_requested = (                                                                        #|
-        list(scan_params_override)                                                            #|
-        if scan_params_override is not None                                                   #|
-        else first_cfg.get("loo_cost_scan_params", None)                                      #|
-    )                                                                                         #|
-    if scan_requested is None:                                                                #|
+    # Scans every fitted parameter, or only those named with --scan-param.                    #|
+    if scan_params_override is None:                                                          #|
         candidate_params = list(available_fit_params)                                         #|
     else:                                                                                     #|
-        candidate_params = [str(p) for p in scan_requested]                                   #|
+        candidate_params = [str(p) for p in scan_params_override]                             #|
         unknown = [p for p in candidate_params if p not in available_fit_params]              #|
         if unknown:                                                                           #|
             raise ValueError(                                                                 #|
@@ -523,16 +505,14 @@ def plot_loo_cost_overlay(                                                      
                 f"{unknown}. Available: {available_fit_params}"                               #|
             )                                                                                 #|
                                                                                               #|
-    excluded = list(first_cfg.get("loo_cost_excluded_params", []) or [])                      #|
-    if excluded_params_override:                                                              #|
-        excluded.extend(str(p) for p in excluded_params_override)                             #|
-    excluded_set = set(excluded)                                                              #|
+    # Leaves out any parameters named with --exclude-param.                                   #|
+    excluded_set = {str(p) for p in excluded_params_override or []}                           #|
                                                                                               #|
     scan_params = [p for p in candidate_params if p not in excluded_set]                      #|
     if not scan_params:                                                                       #|
         raise ValueError(                                                                     #|
-            "No parameters remain to scan after applying loo_cost_scan_params "               #|
-            "and loo_cost_excluded_params."                                                   #|
+            "No parameters remain to scan after applying --scan-param "                       #|
+            "and --exclude-param."                                                            #|
         )                                                                                     #|
                                                                                               #|
     scan_settings = c1h.read_cost_scan_settings(first_cfg)                                    #|
@@ -558,11 +538,8 @@ def plot_loo_cost_overlay(                                                      
         constrained_layout=False,                                                      #|
     )                                                                                  #|
                                                                                        #|
-    overlay_title = (                                                                  #|
-        title_override                                                                 #|
-        or first_cfg.get("loo_cost_overlay_title")                                     #|
-        or f"LOO Cost Landscapes: {model_name}"                                        #|
-    )                                                                                  #|
+    # Uses the --title-cost title when one is given.                                   #|
+    overlay_title = title_override or f"LOO Cost Landscapes: {model_name}"             #|
     fig.suptitle(overlay_title, fontsize=12, fontweight="bold", y=0.97)                #|
                                                                                        #|
     axes_flat = axes.ravel()                                                           #|
