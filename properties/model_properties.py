@@ -3,7 +3,7 @@
 # ============================================================
 # Input: the metric's requests, fitted model, conditions and run settings.
 # Output: one dictionary of property values and diagnostics per request.
-# No files are written here; Code 2 saves the results.
+# No files are written here; Module 2 saves the results.
 #
 # 1. Reads and checks the requested properties and model IDs.
 # 2. Prepares the initial conditions and parameters for each sweep value.

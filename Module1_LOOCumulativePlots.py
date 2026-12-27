@@ -25,7 +25,7 @@
 # PURPOSE
 #---------------------------
 # Generate cumulative visual diagnostics across all leave-one-out (LOO) folds
-# after Code 1 LOO fitting completes:
+# after Module 1 LOO fitting completes:
 #
 #   1. Cumulative n x n LOO grid: rows correspond to LOO folds, columns to
 #      experimental conditions, highlighting each fold's held-out prediction.

@@ -70,7 +70,7 @@
 # 7. Calculates fitting and held-out prediction errors.
 # 8. Saves parameters, errors, predictions, diagnostics, and figures.
 # 9. Ranks the models using the configured selection metric.
-# 10. Records the selected model and fitted-parameter files for Code 2.
+# 10. Records the selected model and fitted-parameter files for Module 2.
 #
 # MODEL SELECTION
 #---------------------------
@@ -367,7 +367,7 @@ if __name__ == "__main__":
     MODEL_FILES = find_candidate_models(MODELS_DIR, MODEL_PATTERN, args.model)    #|
                                                                                   #|
     # Shows the run choices; the saved reports contain the detailed results.      #|
-    print(f"\nCode 1 | {RUN_NAME} | mode={MODE}")                                 #|
+    print(f"\nModule 1 | {RUN_NAME} | mode={MODE}")                               #|
     print(f"Settings: {CONFIG_FILE}")                                             #|
     print(f"Data: {EXCEL_FILE.name} | sheet={EXCEL_SHEET}")                       #|
     print(f"Models: {', '.join(p.stem for p in MODEL_FILES)}")                    #|

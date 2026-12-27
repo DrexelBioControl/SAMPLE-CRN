@@ -10,7 +10,7 @@
 #
 # OUTPUT
 #   One concentration per control value, with a label and units.
-#   Code 2 saves the figure and numerical results.
+#   Module 2 saves the figure and numerical results.
 #
 # WHAT THE CODE DOES
 #   1. Requests concentrations using the configured conditions.

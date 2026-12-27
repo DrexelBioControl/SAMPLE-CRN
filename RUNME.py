@@ -135,7 +135,7 @@ def choose_file(question, files):
 # fitting JSON all exist and are consistent before running.
 # ------------------------------------------------------------
 def detect_inputs(project_dir, config, model_file=None):
-    """Checks the workbook and lists the models Code 1 will fit."""
+    """Checks the workbook and lists the models Module 1 will fit."""
 
     # Confirm the experimental Excel workbook exists
     excel_file = project_path(project_dir, config['excel_file'])

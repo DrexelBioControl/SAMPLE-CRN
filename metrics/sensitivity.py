@@ -10,7 +10,7 @@
 #
 # OUTPUT
 #   Sensitivity values, dx/dtheta, labels, and units.
-#   Code 2 saves the metric values and property diagnostics.
+#   Module 2 saves the metric values and property diagnostics.
 #   dx/dtheta is returned for inspection, but is not saved separately.
 #
 # WHAT THE CODE DOES
@@ -31,7 +31,7 @@ import numpy as np                                                            #|
 
 #-----------------------------------------------------------------------------------------
 def get_response_property(settings):                                                     #|
-    """Tell Code 2 which limiting output this calculation needs."""                      #|
+    """Tell Module 2 which limiting output this calculation needs."""                    #|
                                                                                          #|
     response_property = settings.get("response_property", "steady_state")                #|
     if response_property not in ("steady_state", "output_plateau"):                      #|

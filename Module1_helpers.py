@@ -1,5 +1,5 @@
 #---------------------------
-# SHARED HELPERS FOR CODE 1 FITTING AND CUMULATIVE LOO PLOTTING
+# SHARED HELPERS FOR MODULE 1 FITTING AND CUMULATIVE LOO PLOTTING
 #---------------------------
 #
 # PYTHON FILES USING THIS MODULE
@@ -13,7 +13,7 @@
 #
 # PURPOSE
 #---------------------------
-# Centralize shared helper routines used by both Code 1 fitting and cumulative
+# Centralize shared helper routines used by both Module 1 fitting and cumulative
 # leave-one-out (LOO) plotting so both scripts apply the exact same rules for:
 #
 #   1. Excel workbook auto-detection (.xls via xlrd, .xlsx via openpyxl) and loading.

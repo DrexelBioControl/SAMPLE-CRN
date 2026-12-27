@@ -10,7 +10,7 @@
 #
 # OUTPUT
 #   Amplification curves, reference curve, and plot labels.
-#   Code 2 saves the figure and numerical results.
+#   Module 2 saves the figure and numerical results.
 #
 # WHAT THE CODE DOES
 #   1. Requests ON/OFF rates for the sweep and reference.
@@ -127,7 +127,7 @@ def calculate_metric(properties, experiment, settings):                         
 
 
     #--------------------------------------------------------------------------------------------------
-    # 4) Supplies condition and reference labels for Code 2's general plot.                           #|
+    # 4) Supplies condition and reference labels for Module 2's general plot.                         #|
     reference = float(settings["reference_value"])                                                    #|
     reference_units = experiment.get("control_units", "")                                             #|
     reference_label = f"Reference: {reference:g} {reference_units}".rstrip()                          #|

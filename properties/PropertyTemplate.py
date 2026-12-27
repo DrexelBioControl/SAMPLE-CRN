@@ -10,7 +10,7 @@
 #
 # OUTPUT
 #   Initial concentrations and units returned to the chosen metric.
-#   Code 2 saves the numerical results; this file writes no files.
+#   Module 2 saves the numerical results; this file writes no files.
 #
 # WHAT THE CODE DOES
 #   1. Prepares each control value from the requested initial conditions.

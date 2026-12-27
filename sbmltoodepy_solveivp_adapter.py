@@ -9,7 +9,7 @@
 #
 # INPUT PASSED BY ANOTHER SCRIPT
 # -----------------------------
-# Code 1 or Code 2 supplies the model path and generated-model directory.
+# Module 1 or Module 2 supplies the model path and generated-model directory.
 # Simulation calls supply initial values, parameters, times, and observable.
 #
 # OUTPUT FILES
@@ -20,7 +20,7 @@
 # ----------------------------
 # The simulator provides model IDs and ODE evaluations. simulate() returns
 # observable concentrations and, when requested, their time derivatives.
-# Code 1 or Code 2 saves the resulting numerical results and figures.
+# Module 1 or Module 2 saves the resulting numerical results and figures.
 #
 #---------------------------
 #

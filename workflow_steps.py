@@ -1,7 +1,7 @@
 #---------------------------
 # WORKFLOW STEPS
 #---------------------------
-# Input:  Code 1/2 scripts, settings and a new or previously selected model.
+# Input:  Module 1/2 scripts, settings and a new or previously selected model.
 # Output: Logs and LOO results in the shared results folder.
 #
 # Runs each script using the same Python environment as the launcher.

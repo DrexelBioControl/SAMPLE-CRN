@@ -3,7 +3,7 @@
 # ============================================================
 # Input: one prepared condition, the model, observable and convergence settings.
 # Output: a verified limiting value (or NaN), final state and diagnostics.
-# No files are written here; Code 2 saves the results.
+# No files are written here; Module 2 saves the results.
 #
 # 1. Integrates the full model over successive time windows.
 # 2. Checks concentration changes and rates against the chosen tolerances.

@@ -1,5 +1,5 @@
 {
-  "description": "ROL versus basal_frac. metric.settings.response_property selects steady_state or output_plateau. Code 2 calculates the requested property before the sensitivity formula.",
+  "description": "ROL versus basal_frac. metric.settings.response_property selects steady_state or output_plateau. Module 2 calculates the requested property before the sensitivity formula.",
   "selected_model_file": "results/selected_model.json",
   "observable_id": "ROL",
   "observable_units": "nM",

@@ -1,8 +1,8 @@
 # ============================================================
-# CODE 2: RUN MODEL INTERFACE SETTINGS
+# MODULE 2: RUN MODEL INTERFACE SETTINGS
 # ============================================================
 # Input: the chosen prediction JSON configuration.
-# Output: one dictionary of model settings returned to Code 2.
+# Output: one dictionary of model settings returned to Module 2.
 # No files are written here.
 #
 # 1. Reads initial species concentrations and fixed parameters directly from the run JSON.
@@ -12,7 +12,7 @@
 #
 # A metric can use input_control to translate a named input into an SBML ID.
 # The metric's requests decide the simulation conditions; this helper does not.
-# Code 1 uses its own fitting configuration.
+# Module 1 uses its own fitting configuration.
 # ============================================================
 
 

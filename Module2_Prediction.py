@@ -1,7 +1,7 @@
 #---------------------------
-# CODE 2: PERFORMANCE PREDICTION
+# MODULE 2: PERFORMANCE PREDICTION
 #---------------------------
-# Uses the model and fitted parameters from Code 1 to calculate
+# Uses the model and fitted parameters from Module 1 to calculate
 # model properties, then applies the chosen performance metric.
 #
 # INPUT
@@ -17,7 +17,7 @@
 #   results/<name>*.csv                : convergence diagnostics
 #
 # WHAT THE CODE DOES
-#   1. Loads Code 1's fitted model and this run's JSON settings.
+#   1. Loads Module 1's fitted model and this run's JSON settings.
 #   2. Calculates the requested properties (properties/model_properties.py).
 #   3. Applies the performance formula (metrics/<chosen_metric>.py).
 #   4. Plots and saves the results.
@@ -75,7 +75,7 @@ from properties.time_course_simulation import read_time_values                #|
 BASE_DIR = Path(__file__).resolve().parent                                                     #|
 # Sets up the options that can be supplied when starting this script.                          #|
 parser = argparse.ArgumentParser(description="Predict performance from a fitted SBML model.")  #|
-# Requires --config so the chosen analysis is explicit when starting Code 2.                   #|
+# Requires --config so the chosen analysis is explicit when starting Module 2.                 #|
 parser.add_argument(                                                                           #|
     "--config", required=True,                                                                 #|
     help="Absolute or project-relative JSON configuration path.",                              #|
@@ -205,14 +205,14 @@ print(f"Metric definition     : {METRIC_FILE}")                                 
 #----------------------------------------------------------------------------------------------------------------------------
 # 1) LOAD SELECTED MODEL AND BEST-FIT PARAMETERS                                                                            #|
                                                                                                                             #|
-# Locate the model-selection record produced by Part 1.                                                                     #|
+# Locate the model-selection record produced by Module 1.                                                                   #|
 SELECTED_MODEL_FILE = resolve_path(config["selected_model_file"])                                                           #|
                                                                                                                             #|
-# Require the model-selection record produced by Part 1.                                                                    #|
+# Require the model-selection record produced by Module 1.                                                                  #|
 if not SELECTED_MODEL_FILE.is_file():                                                                                       #|
     # Explain how to generate the missing selection record.                                                                 #|
     raise FileNotFoundError(                                                                                                #|
-        "Part 1 selection record was not found:\n"                                                                          #|
+        "Module 1 selection record was not found:\n"                                                                        #|
         f"{SELECTED_MODEL_FILE}\n\n"                                                                                        #|
         "Run Module1_SelectionAndValidation.py first."                                                                      #|
     )                                                                                                                       #|
@@ -232,7 +232,7 @@ MODEL_FILE = found["model_file"]                                                
 # Resolve the saved best-fit parameter path.                                                                                #|
 FIT_RESULTS_FILE = found["fit_file"]                                                                                        #|
                                                                                                                             #|
-# Restore the best-fit parameters from Part 1.                                                                              #|
+# Restore the best-fit parameters from Module 1.                                                                            #|
 saved_fit = np.load(FIT_RESULTS_FILE, allow_pickle=True)                                                                    #|
                                                                                                                             #|
 # Extract the fitted values stored in log10 space.                                                                          #|
@@ -240,7 +240,7 @@ best_x = np.asarray(saved_fit["best_x"], dtype=float)                           
 # Extract the parameter names in their fitted order.                                                                        #|
 fit_params = [str(name) for name in saved_fit["fit_params"]]                                                                #|
                                                                                                                             #|
-# Part 1 stores fitted kinetic parameters in log10 space.                                                                   #|
+# Module 1 stores fitted kinetic parameters in log10 space.                                                                 #|
 # Convert fitted log-space parameters back to physical values.                                                              #|
 base_params = {                                                                                                             #|
     parameter_name: float(10 ** best_x[index])                                                                              #|
@@ -275,12 +275,12 @@ for parameter_name, value in base_params.items():                               
 # Read observable, control, initial species, and input settings directly from the run JSON.                     #|
 MODEL_INTERFACE = load_model_interface(config)                                                                  #|
                                                                                                                 #|
-# Require an analysis control for Code 2.                                                                       #|
+# Require an analysis control for Module 2.                                                                     #|
 CONTROL_TARGET = MODEL_INTERFACE.get("analysis_control")                                                        #|
                                                                                                                 #|
 # Stop clearly when a fitting model has no analysis control.                                                    #|
 if CONTROL_TARGET is None:                                                                                      #|
-    # Explain that the model may still be valid for Code 1.                                                     #|
+    # Explain that the model may still be valid for Module 1.                                                   #|
     raise ValueError("The run configuration must specify analysis_control.")                                    #|
                                                                                                                 #|
 # Define the supported ways to control a simulation condition.                                                  #|
@@ -713,7 +713,7 @@ for panel_index, (result, ax) in enumerate(zip(metric_results, axes)):          
             if FITTED_CONTROL_VALUE is not None and CONTROL_VALUES[0] <= FITTED_CONTROL_VALUE <= CONTROL_VALUES[-1]:   #|
                 ax.axvline(                                                                                            #|
                     FITTED_CONTROL_VALUE, linestyle=":", color="grey",                                                 #|
-                    label="Code 1 fitted value",                                                                       #|
+                    label="Module 1 fitted value",                                                                     #|
                 )                                                                                                      #|
             if isinstance(CONTROL_SETTINGS["values"], dict) and CONTROL_SETTINGS["values"].get("spacing") == "log":    #|
                 ax.set_xscale("log")                                                                                   #|
